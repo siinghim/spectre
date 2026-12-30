@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The project book mark, centred within the adaptive icon's safe area. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:translateX="22" android:translateY="25">
+        <path android:fillColor="#982B2B"
+            android:pathData="M8 3c10 2 17 6 22 13v32c-6-6-12-10-22-13zM56 3c-10 2-17 6-22 13v32c6-6 12-10 22-13z"/>
+        <path android:fillColor="#982B2B"
+            android:pathData="M1 12l4 2v24c10 2 20 8 25 15v3C20 49 12 47 1 46zm62 0-4 2v24c-10 2-20 8-25 15v3c10-7 18-9 29-10z"/>
+        <path android:fillColor="@color/paper" android:pathData="M13 31V12l7 3 12 15 12-15 7-3v19l-6 3V22L32 39 19 22v12z"/>
+    </group>
+</vector>
