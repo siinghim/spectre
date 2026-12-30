@@ -16,6 +16,15 @@ node_modules/
 *.pem
 *.key
 *.pfx
+*.p12
+*.jks
+*.keystore
+*.apk
+*.idsig
+*.deb
+MARX-*-win-x64-setup.exe
+/.android-signing/
+/dist/
 *.log
 *.zip
 tmp/

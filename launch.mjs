@@ -27,7 +27,9 @@ export function libraryProxy() {
 }
 
 async function main() {
-  const cli = ['node_modules', '.runtime/node_modules'].map(base =>
+  const dependencies = process.platform === 'linux' && process.env.MARX_RUNTIME_DIR
+    ? resolve(process.env.MARX_RUNTIME_DIR, 'node_modules') : 'node_modules'
+  const cli = [dependencies, '.runtime/node_modules'].map(base =>
     here(base, '@deepseek-ai/dsh/lib/bin.js')).find(path => existsSync(path))
   if (!cli) {
     console.error('未找到 DeepSeek Harness。请在项目目录中运行 npm install --ignore-scripts，再启动共读。')
@@ -36,7 +38,8 @@ async function main() {
   }
   process.chdir(root)
   // Keep the study profile and history separate from any existing DSH setup.
-  process.env.DSH_HOME = here('.local-data')
+  process.env.DSH_HOME = process.platform === 'linux' && process.env.MARX_PROFILE_DIR
+    ? resolve(process.env.MARX_PROFILE_DIR) : here('.local-data')
   process.env.DSH_TELEMETRY_DISABLED = '1'
   process.env.MARX_MCP = here('app', 'mcp.mjs')
   process.env.MARX_TUTOR = here('app', 'tutor.md')

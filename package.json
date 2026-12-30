@@ -2,7 +2,7 @@
   "name": "gongdu-marx",
   "private": true,
   "license": "SEE LICENSE IN LICENSE",
-  "version": "2.6.0-preview.1",
+  "version": "2.6.0-preview.2",
   "description": "MARX · 共读 | 基于 DeepSeek Harness 的时事分析、政治经济学圆桌与原著共读",
   "type": "module",
   "engines": { "node": "^24.22.3 || >=26.13.1" },

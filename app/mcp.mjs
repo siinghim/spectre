@@ -232,7 +232,7 @@ async function handle(line) {
     const supported = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05']
     result = {
       protocolVersion: supported.includes(params?.protocolVersion) ? params.protocolVersion : supported[0],
-      capabilities: { tools: { listChanged: false } }, serverInfo: { name: 'gongdu', version: '2.6.0-preview.1' }
+      capabilities: { tools: { listChanged: false } }, serverInfo: { name: 'gongdu', version: '2.6.0-preview.2' }
     }
   } else if (method === 'ping') result = {}
   else if (method === 'tools/list') result = { tools }

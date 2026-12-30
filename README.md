@@ -6,6 +6,20 @@ MARX 是一款政治经济学智能体。你可以直接提问，分析时事和
 
 [MIT + NO CLAUDE 许可](LICENSE) · [数据库与文献致谢](#数据库与文献致谢)
 
+## 下载安装 · Download
+
+**[下载 MARX 2.6.0-preview.2 · GitHub Release](https://github.com/siinghim/spectre/releases/tag/v2.6.0-preview.2)** · [中文安装与使用手册](docs/INSTALL.zh-CN.md) · [English installation and user guide](docs/INSTALL.en.md)
+
+这是预览版。按设备下载一个包即可，无需克隆仓库。Windows 和 Ubuntu 提供完整的 DSH 共读体验。Android 可独立使用，三端各自保存资料。安装前可用 [SHA256SUMS.txt](https://github.com/siinghim/spectre/releases/download/v2.6.0-preview.2/SHA256SUMS.txt) 核对文件。
+
+| 平台 Platform | 下载 Download | 打开方式 Get started |
+| --- | --- | --- |
+| Windows 10 / 11 x64 | [安装版 EXE](https://github.com/siinghim/spectre/releases/download/v2.6.0-preview.2/MARX-2.6.0-preview.2-win-x64-setup.exe) · [便携版 ZIP](https://github.com/siinghim/spectre/releases/download/v2.6.0-preview.2/MARX-2.6.0-preview.2-win-x64.zip) | 安装后从开始菜单打开，或完整解压便携版再运行 MARX.exe。进入共读后可切换为 English。 |
+| Ubuntu amd64 | [完整版 DEB](https://github.com/siinghim/spectre/releases/download/v2.6.0-preview.2/MARX-2.6.0-preview.2-ubuntu-amd64.deb) · [轻量版 DEB](https://github.com/siinghim/spectre/releases/download/v2.6.0-preview.2/MARX-2.6.0-preview.2-ubuntu-amd64-bootstrap.deb) | 用 apt 安装，在终端输入 `marx`。完整版内置运行时，轻量版首次使用完整功能需联网下载运行时。用 `marx --offline` 直接打开练习。 |
+| Android 8.0+ | [手机版 APK](https://github.com/siinghim/spectre/releases/download/v2.6.0-preview.2/MARX-2.6.0-preview.2-android.apk) | 安装即用，可离线练习、检索导读、记笔记，配置自己的 DeepSeek API 密钥后可对话和开圆桌。 |
+
+手机端不含电脑端的项目记忆、MCP 工具、会前检索和外置文献库。两种语言的手册均含校验、首次模型配置、备份和卸载步骤。请保留原始安装包，不要分发含个人资料的已用目录。
+
 ## 从 GitHub 源码启动
 
 安装带有 npm 的 Node.js（24.x 从 24.22.3 起，或 26.13.1 及以上），在仓库根目录运行以下命令。
@@ -30,7 +44,7 @@ Windows 用户也可以双击 **开始共读.cmd**。如需桌面窗口，在 Wi
 
 Windows 便携版内含 Node 与 Harness，完整解压到可写目录后启动。源码版需先安装运行环境，参阅[源码版安装说明](docs/使用指南.md#源码版安装和浏览器入口)。
 
-## 2.6.0-preview.1 多智能体圆桌
+## 多智能体圆桌
 
 从 14 个学派中选择 2 至 5 席。各席共用 DeepSeek Harness（DSH）的默认模型，分别生成初评。选「两轮交锋」还可让各席读完初评再相互回应。主持人归纳分歧和需要查证的事实。MARX 负责安排发言，不创建 DSH 原生 Team 会话。
 
@@ -40,14 +54,14 @@ Windows 便携版内含 Node 与 Harness，完整解压到可写目录后启动�
 
 - **app** 存放智能体、界面、工具和书目。对话指令见 [tutor.md](app/tutor.md)，书目见 [catalog](app/catalog/)。
 - **docs** 保存使用说明、资料导航和许可证。开发目录另有开发说明、验收记录与预览图。
-- **desktop** 和 **test** 在源码版中分别保存桌面构建脚本和测试。
-- **发布包** 在打包后按版本号保存 Windows 便携版、源码版和校验值。分发给普通用户时只需发送文件名带 **win-x64.zip** 的压缩包。
+- **desktop** 保存编译 Windows 窗口和安装程序用的 C# 源码、清单、图标、启动页插画和 PowerShell 脚本。**packaging/linux** 和 **android** 保存 Ubuntu 和 Android 构建文件。测试位于 **test**。使用发行包时无需另行下载这些目录。
+- **发布包** 按版本存放本地构建的安装包、手册和校验值，未提交到仓库。请按设备选择对应的发行附件。
 
-请将 MARX.exe、同目录下的三个 DLL、launch.mjs 和运行依赖一起保留。当前文献库可独立设置，程序不自动导入旧版本的文献。
+Windows 用户请将 MARX.exe、同目录下的三个 DLL、launch.mjs 和运行依赖一起保留。当前文献库可独立设置，程序不自动导入旧版本的文献。
 
 ## 个人资料
 
-会话、凭据和项目记忆保存在 .local-data。外置文献库通过 corpus.local.json 连接。两者均不随发行包分发。升级前先退出程序，保留原目录备份。在新目录中使用时只迁移自己的当前资料与配置。
+Windows 和源码版的会话、凭据和项目记忆保存在 .local-data。外置文献库通过 corpus.local.json 连接。Ubuntu 安装版使用当前用户的数据目录，Android 笔记保存在手机上。升级前请先退出程序，参照对应平台的手册备份。私有资料和签名密钥均不随发行包分发。
 
 ## 数据库与文献致谢
 

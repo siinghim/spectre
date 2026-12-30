@@ -1,6 +1,6 @@
 {
   "name": "marx-ui",
-  "version": "2.6.0-preview.1",
+  "version": "2.6.0-preview.2",
   "type": "module",
   "private": true,
   "exports": {
