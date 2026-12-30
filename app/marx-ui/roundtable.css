@@ -66,9 +66,22 @@
 .mx-rt-foot {display:block;margin-top:15px}
 .mx-rt-report {margin:24px auto 0}
 .mx-rt-progress {margin:18px 0 12px}
-.mx-rt-views,.mx-rt-restore {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0}
+.mx-rt-views {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0}
 .mx-rt .mx-rt-views button {font-size:13px;padding:5px 10px}
-.mx-rt-restore {justify-content:space-between}
+.mx-rt-history {padding:18px 0;border-bottom:1px solid var(--marx-rule);max-height:48vh;overflow:auto}
+.mx-rt-entry,.mx-rt-query {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mx-rt-entry {margin-top:9px;padding-right:6px}
+.mx-rt .mx-rt-open {flex:1 1 180px;display:grid;gap:3px;text-align:left;padding:10px 14px}
+.mx-rt .mx-rt-open strong {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mx-rt .mx-rt-open[aria-current=true] {color:var(--marx-red);border-color:currentColor}
+.mx-rt-query {margin:10px 0 5px}
+.mx-rt .mx-rt-query :is(input[type=search],textarea) {flex:1 1 165px;margin:0;padding:8px 11px}
+.mx-rt-search {margin-top:12px}
+.mx-rt-search .mx-rt-actions {gap:6px;margin-bottom:6px}
+.mx-rt-search .mx-rt-actions button {font-size:13px;padding:5px 9px}
+.mx-rt-search details {max-height:300px;overflow:auto;padding:8px 12px;background:var(--marx-sheet)}
+.mx-rt .mx-rt-error,.mx-rt .mx-rt-question {color:var(--marx-red);margin-top:10px}
+.mx-rt-batch+.mx-rt-batch {border-top:1px solid var(--marx-rule);padding-top:16px;margin-top:18px}
 .mx-rt-progress strong {color:var(--marx-red)}
 .mx-rt-summary {margin:16px 0;padding:20px 24px;background:var(--marx-sheet);border-left:3px solid var(--marx-red)}
 .mx-rt-round {margin:26px 0 0}

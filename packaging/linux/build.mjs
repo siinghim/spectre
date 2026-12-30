@@ -29,8 +29,8 @@ const docs = 'usr/share/doc/gongdu-marx/'
 const modules = [
   'advanced', 'archive-worker', 'archive', 'argument', 'bilingual', 'books25', 'corpus',
   'discovery', 'epwt', 'guide', 'indicators', 'labs', 'library', 'marx-host', 'marx-models',
-  'mcp', 'memory-context', 'memory-store', 'papers25', 'policy', 'public-request', 'research',
-  'roundtable', 'search'
+  'mcp', 'memory-context', 'memory-store', 'papers25', 'policy', 'political-economy', 'public-request', 'research',
+  'roundtable', 'roundtable-store', 'roundtable-search', 'search'
 ]
 for (const file of [
   'launch.mjs', 'package.json', '共读练习.html',

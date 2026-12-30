@@ -13,6 +13,7 @@ import { simulate } from './policy.mjs'
 import { mrio, regression } from './advanced.mjs'
 import { marxRates, reproduction, distribution, labourValues } from './marx-models.mjs'
 import { guide } from './guide.mjs'
+import { politicalEconomy, relationIds, relationOptions } from './political-economy.mjs'
 import { providers, discover } from './discovery.mjs'
 
 const ids = catalog.map(item => item.id)
@@ -26,6 +27,7 @@ const nonnegative = {type:'number',minimum:0,maximum:1e12}
 const numbers = {type:'array',minItems:3,maxItems:120,items:{type:'number',minimum:-1e12,maximum:1e12}}
 const fixed = (n,items=nonnegative)=>({type:'array',minItems:n,maxItems:n,items})
 const localMethods = {
+  political_economy:[politicalEconomy,'深入分析现实问题时选一个最相关的关系。返回分析问题、可区分解释的对照和对应章节的本机清洗稿命中。仅传编号，未联网。'+relationOptions,{relation:{type:'string',enum:relationIds}}],
   labour_values:[labourValues,'用 2–6 个部门的非负物量投入系数方阵 coefficients 和单位直接劳动时间向量 labour，计算单位产品的直接、间接和总劳动时间。每列为一种产品，每行为一种投入品。',{coefficients:{type:'array',minItems:2,maxItems:6,items:vector},labour:vector}],
   perspective_search:[guide,'离线按中英文学派、工具名、网站或指标查学习路径与参考网址。空查询列出流派，深入查询用对应 id。网站链接只作导航。',{query:{type:'string',maxLength:100}}],
   argument_map:[argumentMap,'用 Argdown 子集画论证图。首行为主张，缩进两空格后写 + 理由 或 - 反驳，再缩进两格可嵌套。2–24 行、每行最多180字符、最深四层。先核实命题含义。',{source:{type:'string',maxLength:3000}}],

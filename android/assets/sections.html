@@ -8,6 +8,13 @@
     <button id="configure" class="navbtn" data-en="Set up model">配置模型</button>
     <button id="forget" hidden data-en="Clear key">清除密钥</button>
   </div>
+  <div id="archive" hidden>
+    <div class="row tools">
+      <select id="history" aria-label="会议记录" data-label-en="Meeting history"></select>
+      <button id="newMeeting" class="navbtn" data-en="New roundtable">新建圆桌</button>
+    </div>
+    <p class="small" id="archiveStatus" role="status"></p>
+  </div>
   <div id="seating" hidden>
     <details>
       <summary id="seatLabel"></summary>
@@ -21,7 +28,7 @@
   <p id="notice" class="hint"></p>
   <div class="row tools" id="logTools" hidden>
     <button class="navbtn" id="saveChat" data-en="Save to notes">存入笔记</button>
-    <button class="navbtn" id="clearChat" data-en="Clear">清空记录</button>
+    <button class="navbtn" id="clearChat"></button>
     <button class="navbtn" id="toEnd" data-en="Latest ↓">到末尾 ↓</button>
   </div>
   <div id="log" aria-live="polite"></div>
@@ -31,7 +38,7 @@
     <button id="send" class="primary"></button>
     <button id="stop" class="navbtn" hidden data-en="Stop">停止</button>
   </div>
-  <p class="hint" data-en="Replies can be wrong. No web search or desktop tools. Save important conversations to notes before leaving.">回答可能有误。手机端无法联网检索或调用桌面工具。对话临时保留，离开前可存入笔记。</p>
+  <p class="hint" data-en="Replies can be wrong. No web search or desktop tools. Regular chat is temporary. Back up important records in Notes.">回答可能有误。手机端无法联网检索或调用桌面工具。普通对话临时保留，重要内容可存入笔记备份。</p>
 </section>
 
 <section id="resources" hidden>

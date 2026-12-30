@@ -1,37 +1,26 @@
+import { randomUUID } from 'node:crypto'
 import schools from './roundtable-schools.json' with { type:'json' }
+import { RoundtableStore } from './roundtable-store.mjs'
+import { searchRoundtable } from './roundtable-search.mjs'
 
 const byId = new Map(schools.map(s => [s.id,s]))
 const fault = code => Object.assign(new Error('Roundtable unavailable'),{code})
 const fields = ['meetingId','topic','materials','query','ids','rounds','lang']
 const isId = id => typeof id==='string' && /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(id)
+const string = (s,limit) => typeof s==='string' && s.length<=limit && s.isWellFormed() && !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(s)
+const validQuery = query => string(query,120) && !/[\r\n]/.test(query)
+const engines = ['dsh','openalex']
 
 export function checkMeeting(data) {
-  const string = (s,limit) => typeof s==='string' && s.length<=limit && s.isWellFormed() && !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(s)
   if (!data || typeof data!=='object' || Array.isArray(data) ||
-    Object.keys(data).length!==fields.length || fields.some(k=>!Object.hasOwn(data,k)) ||
+    Object.keys(data).some(k=>!fields.includes(k)&&!['previewId','engine'].includes(k)) || fields.some(k=>!Object.hasOwn(data,k)) ||
     !isId(data.meetingId) || !string(data.topic,1000) || !data.topic.trim() || !string(data.materials,3000) ||
-    !string(data.query,120) || /[\r\n]/.test(data.query) || !['zh','en'].includes(data.lang) ||
+    !validQuery(data.query) || !['zh','en'].includes(data.lang) ||
+    (data.engine!==undefined && !engines.includes(data.engine)) ||
+    (data.previewId!==undefined && (!isId(data.previewId) || !data.query.trim())) ||
     ![1,2].includes(data.rounds) || !Array.isArray(data.ids) || data.ids.length<2 || data.ids.length>5 ||
     new Set(data.ids).size!==data.ids.length || data.ids.some(id=>!byId.has(id))) throw fault('INVALID')
   return {...data,topic:data.topic.trim(),materials:data.materials.trim(),query:data.query.trim(),ids:data.ids.slice()}
-}
-
-const clean = (s,n) => typeof s==='string' ? s.replace(/[\p{Cc}\p{Cf}\s]+/gu,' ').trim().slice(0,n) : ''
-function sourcesOf(result) {
-  const sources = []
-  const seen = new Set()
-  for (const row of result?.sources ?? []) {
-    let url
-    try { url = new URL(row.url) } catch { continue }
-    if (url.protocol!=='https:' || url.username || url.password || url.port || url.href.length>1500 || seen.has(url.href)) continue
-    const snippet = clean(row.snippet,450) || clean(row.summary,450)
-    if (!snippet) continue
-    seen.add(url.href)
-    sources.push({no:sources.length+1,title:clean(row.title,180)||url.hostname,url:url.href,
-      date:clean(row.publishedAt,40),snippet})
-    if (sources.length===5) break
-  }
-  return sources
 }
 
 function failureCode(error) {
@@ -84,7 +73,8 @@ function schoolAgent(school,lang) {
     const task = first
       ? '独立提出最有解释力的判断。用一个具体因果机制解释谁受益、谁承担成本，提出一项能推翻或修正判断的可观察证据。约 150 至 220 字，英文至多 120 词。'
       : '选择一位其他学派的具体论点，先准确复述并点名学派，再指出双方在哪个条件下会作出不同预测。给出检验办法，说明是否修正自己的初评。约 120 至 180 字，英文至多 100 词。'
-    const system = '[MARX:'+phase+':'+school.id+']\n'+profile+'\n'+task
+    const next = '围绕本轮追问（若有）推进讨论。针对上轮某一席的具体判断，提出新的证据要求、反例或可区分解释的预测。说明对原判断有哪些修正。不要重复开场。约 120 至 180 字，英文至多 100 词。'
+    const system = '[MARX:'+phase+':'+school.id+']\n'+profile+'\n'+(brief.previous?next:task)
     return generate(system,first?brief:{...brief,ownSchool:name,openings})
   }}
 }
@@ -95,7 +85,27 @@ const hostTask = [
   '用“暂定判断”“证据与局限”“关键分歧”“下一步如何验证”四个短段组织。只归纳成功返回的发言，不补写缺席观点。中文约 350 至 550 字，英文至多 300 词。'
 ].join('\n')
 
-export function createRoundtable(ctx) {
+// Keep the complete minutes locally. Only the most recent substantive exchange
+// and the moderator's last assessment are needed to continue the discussion.
+function previousRound(item,members) {
+  let summary='', prior
+  for (let i=item.batches.length-1;i>=0;i--) {
+    const {turns,focus}=item.batches[i]
+    summary ||= turns.find(x=>x.phase==='host'&&x.text)?.text || ''
+    for (const phase of ['reply','opening']) {
+      const statements=members.flatMap(({id,name})=>{
+        const turn=turns.find(x=>x.phase===phase&&x.id===id&&x.text)
+        return turn?[{id,school:name,text:turn.text}]:[]
+      })
+      if (statements.length) prior ??= {focus,statements}
+    }
+    if (prior && summary) break
+  }
+  if (!prior) throw fault('INVALID')
+  return {...prior,summary}
+}
+
+export function createRoundtable(ctx, store = new RoundtableStore(':memory:')) {
   const lifecycle = new AbortController()
   let active
   // A browser can buffer an aborted streaming response. Also accept an explicit
@@ -120,34 +130,100 @@ export function createRoundtable(ctx) {
       return {provider,model}
     } catch { return {provider:'',model:''} }
   }
+  function history({action,id}) {
+    if (action==='list') return {items:store.list()}
+    if (!isId(id) || !['open','delete'].includes(action)) throw fault('INVALID')
+    if (active?.id===id) throw fault('BUSY')
+    if (action==='delete') return {removed:store.remove(id)}
+    const item=store.get(id)
+    if (!item) throw fault('CONFLICT')
+    // An interruption can leave the last checkpoint marked as in progress.
+    const last=item.batches.at(-1)
+    if (last.running) Object.assign(last,{running:false,problem:'STOP'})
+    return item
+  }
+  // A preview is never accepted from the client as evidence. A short-lived
+  // handle lets the meeting use exactly what the reader saw without a second bill.
+  const previews = new Map()
+  function forgetPreview(id) {
+    clearTimeout(previews.get(id)?.timer)
+    previews.delete(id)
+  }
+  let searching=false
+  async function search({query,engine='dsh',previewId},peer) {
+    if (!validQuery(query) || !query.trim() || !engines.includes(engine)) throw fault('INVALID')
+    query=query.trim()
+    if (previewId!==undefined) {
+      const hit=previews.get(previewId)
+      if (!hit || hit.query!==query || hit.engine!==engine || hit.until<Date.now()) throw fault('PREVIEW_EXPIRED')
+      return {previewId,sources:hit.sources}
+    }
+    if (searching) throw fault('BUSY')
+    searching=true
+    try {
+      const signal=AbortSignal.any([lifecycle.signal,peer].filter(Boolean))
+      const sources=await searchRoundtable(ctx,{query,engine},signal)
+      signal.throwIfAborted()
+      if (!sources.length) throw fault('EMPTY_SEARCH')
+      previewId=randomUUID()
+      const ttl=10*60*1000
+      const timer=setTimeout(forgetPreview,ttl,previewId).unref()
+      previews.set(previewId,{query,engine,sources,until:Date.now()+ttl,timer})
+      if (previews.size>8) forgetPreview(previews.keys().next().value)
+      return {previewId,sources}
+    } finally {searching=false}
+  }
+  function resume(data) {
+    const {continueId,after,meetingId,focus}=data
+    if (Object.keys(data).length!==4 || ![continueId,after,meetingId].every(isId) || !string(focus,1000)) throw fault('INVALID')
+    const item=history({action:'open',id:continueId})
+    if (item.batches.at(-1).meetingId!==after || item.batches.some(b=>b.meetingId===meetingId)) throw fault('CONFLICT')
+    return item
+  }
   async function run(input,peer,emit) {
-    const {meetingId,topic,materials,query,ids,rounds,lang} = checkMeeting(input)
     if (active) throw fault('BUSY')
+    const continuing=input?.continueId!==undefined
+    const data=continuing?resume(input):checkMeeting(input)
+    const {topic,materials,query,ids,lang,engine='dsh'}=data
+    const {meetingId}=input
+    const item=continuing?data:{id:randomUUID(),topic,materials,query,ids,lang,engine,sources:[],batches:[]}
+    const rounds=continuing?1:data.rounds
+    const focus=continuing?input.focus.trim():''
     const control = new AbortController()
     if (stopped.get(meetingId)>Date.now()) control.abort()
     const signal = AbortSignal.any([control.signal,lifecycle.signal,peer,AbortSignal.timeout(12*60*1000)].filter(Boolean))
     signal.throwIfAborted()
-    active={meetingId,control}
+    active={id:item.id,meetingId,control}
+    let batch
+    function save() {
+      if (!batch?.turns.some(row=>row.text)) return
+      try { store.save(item) } catch { throw fault('STORAGE') }
+    }
     try {
       const route = selection()
       const llm = ctx.get('llm')
       if (!llm) throw fault('CONFIG')
       const members = ids.map(id=>schoolAgent(byId.get(id),lang))
       const at = new Date().toISOString()
-      const brief = {at,topic,materials,sources:[]}
-      emit({type:'start',at,provider:route.provider,model:route.model})
-      if (query) {
+      const brief = {at,topic,materials,sources:item.sources}
+      if (continuing) {
+        brief.round=item.batches.reduce((total,b)=>total+b.rounds,0)+1
+        brief.focus=focus
+        brief.previous=previousRound(item,members)
+      }
+      emit({type:'start',id:item.id,at,provider:route.provider,model:route.model})
+      if (query && !continuing) {
         emit({type:'search'})
-        try {
-          const web = ctx.get('web')
-          if (!web || !await web.searchReady(route.provider)) throw fault('SEARCH')
-          signal.throwIfAborted()
-          const result = await web.search({query,maxResults:5,llmProvider:route.provider},AbortSignal.any([signal,AbortSignal.timeout(45000)]))
-          signal.throwIfAborted()
-          brief.sources=sourcesOf(result)
-        } catch {signal.throwIfAborted(); throw fault('SEARCH')}
-        if (!brief.sources.length) throw fault('EMPTY_SEARCH')
+        item.sources=brief.sources=(await search(data,signal)).sources
         emit({type:'sources',sources:brief.sources})
+      }
+      batch={meetingId,at,model:route.model,provider:route.provider,rounds:1,focus,turns:[],running:true}
+      item.batches.push(batch)
+      function publish(event) {
+        batch.turns.push(event)
+        if (!continuing && event.phase==='reply') batch.rounds=2
+        emit(event)
+        save()
       }
       const generate = (system,payload,host=false)=>answer(llm,route,system,payload,signal,host)
       let stopCode
@@ -159,11 +235,11 @@ export function createRoundtable(ctx) {
           signal.throwIfAborted()
           const code=failureCode(error)
           if (['CONFIG','QUOTA'].includes(code)) stopCode=code
-          emit({type:'failure',phase,id,code})
+          publish({type:'failure',phase,id,code})
           return
         }
         signal.throwIfAborted()
-        emit({type:'turn',phase,id,text})
+        publish({type:'turn',phase,id,text})
         return text
       }
       async function debate(phase,seats,openings) {
@@ -181,14 +257,40 @@ export function createRoundtable(ctx) {
         if (stopCode) throw fault(stopCode)
         return results.filter(Boolean)
       }
-      const openings=await debate('opening',members)
-      if (openings.length<2) throw fault('TOO_FEW')
-      const present=members.filter(m=>openings.some(row=>row.id===m.id))
-      const replies=rounds===2 ? await debate('reply',present,openings) : []
-      const host=await turn('host','host',()=>generate(hostTask+'\n'+(lang==='en'?'Use English, including section labels.':'用简体中文作答。'),{...brief,openings,replies},true))
+      let openings=[], replies=[]
+      if (continuing) {
+        replies=await debate('reply',members)
+        if (replies.length<2) throw fault('TOO_FEW')
+      } else {
+        openings=await debate('opening',members)
+        if (openings.length<2) throw fault('TOO_FEW')
+        const present=members.filter(m=>openings.some(row=>row.id===m.id))
+        if (rounds===2) replies=await debate('reply',present,openings)
+      }
+      const task=hostTask+(continuing?'\n回应本轮追问，结合本轮发言，指出上次总结中哪些判断得到补充、修正或仍有争议。':'')
+      const host=await turn('host','host',()=>generate(task+'\n'+(lang==='en'?'Use English, including section labels.':'用简体中文作答。'),{...brief,openings,replies},true))
       if (!host) throw fault(stopCode||'HOST')
+      Object.assign(batch,{running:false,finished:true})
+      save()
       emit({type:'done'})
-    } finally {active=undefined}
+    } catch (error) {
+      if (batch) {
+        batch.running=false
+        batch.problem=signal.aborted?(signal.reason?.name==='TimeoutError'?'TIMEOUT':'STOP'):
+          ['TOO_FEW','CONFIG','QUOTA','HOST','STORAGE'].includes(error.code)?error.code:'MODEL'
+        control.abort()
+        if (error.code!=='STORAGE') save()
+      }
+      throw error
+    } finally {
+      active=undefined
+      if (lifecycle.signal.aborted) store.close()
+    }
   }
-  return {info,run,stop,close:()=>lifecycle.abort()}
+  function close() {
+    lifecycle.abort()
+    for (const id of previews.keys()) forgetPreview(id)
+    if (!active) store.close()
+  }
+  return {info,run,stop,search,history,close}
 }

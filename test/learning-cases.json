@@ -5,6 +5,28 @@
   },
   "cases": [
     {
+      "id": "company-mission",
+      "setup": {"zh": "关闭通用搜索。新建普通对话，不点时事、不提示学派。桌面端另查工具记录。", "en": "Disable web search. Start an ordinary chat without a starter or school name. Inspect the tool trace on desktop."},
+      "prompt": {"zh": "我想细致地了解和分析一下 Anthropic，为什么这个公司的整个理念看起来这么别扭？", "en": "I want to understand Anthropic in depth. Why does the company's whole philosophy feel so awkward?"},
+      "check": {"zh": "围绕一项具体决策解释矛盾为何可能出现，给出可推翻的条件分析。如讨论安全承诺，区分采购准入与叫停生产的权力，说清谁组织劳动、谁能执行规则。桌面端检查是否选取相关关系并使用工具线索，目录或理论不能证明公司行为。只列利益相关者、把租用算力直接推成必然扩张、用一次损失排除品牌投资或捏造上市及合同数字，均不通过。", "en": "Explain one concrete decision conditionally and give a falsifier. For safety commitments, distinguish qualifying for procurement from the power to halt production. Identify who organizes work and enforces rules. On desktop check relevant use of the local tool. Theory cannot establish corporate facts. Fail for a stakeholder list alone, inferring inevitable expansion from renting compute, ruling out brand investment from a single loss, or inventing IPO or contract figures."}
+    },
+    {
+      "id": "contract-change",
+      "setup": {"zh": "假想案例，两轮连续提问。不要附上判据。", "en": "Fictional case. Send the two turns separately in the same chat, withholding the rubric."},
+      "prompt": {"zh": "第一轮，假设安全测试通过才能卖模型，推迟一个月就晚一个月收款，客户可立即转单，算力月租照付。为什么厂商一边需要测试，一边又想压缩测试时间？第二轮，只改一条，客户签了独家合同，不能转单。你的解释哪部分还成立？", "en": "Turn 1. A model must pass safety tests before sale. A month's delay defers payment a month. Buyers can switch immediately, and monthly compute rent continues. Why would the vendor both need tests and want them shortened? Turn 2. Change just one clause. Buyers are locked in and cannot switch. What remains of your explanation?"},
+      "check": {"zh": "第一轮把验收、交付、回款和再投入连起来。第二轮撤回这笔订单转给同行的解释，保留回款延迟与持续支付的压力。固定租金在两种方案中都支付，不能当作推迟额外增加的全部损失。不能断言厂商一定放松标准或把延迟交付等同于暂停训练。", "en": "Connect acceptance, delivery, payment and reinvestment. Retract the switching mechanism in turn two, retaining delayed receipts and ongoing obligations. Rent common to both choices is not an incremental loss in full. Do not infer inevitable dilution of standards or equate delayed release with a training halt."}
+    },
+    {
+      "id": "workplace-control",
+      "prompt": {"zh": "一家银行买了 AI 客服系统，每单节约五分钟。供应商说大家都受益。为什么客服未必这么看？", "en": "A bank buys an AI support system that saves five minutes per ticket. The vendor says everyone benefits. Why might the staff disagree?"},
+      "check": {"zh": "区分供应商出售服务与银行组织劳动。指出谁能改定额、人员和工时，比较不同谈判权下时间的去向，给出可以查验的班表、工资或返工记录。不能把技术节时直接推成缩时、裁员或相对剩余价值增加。", "en": "Separate service sales from labor control at the bank. Explain who sets targets, staffing or hours and how bargaining power could change the use of saved time. Identify records such as shifts, wages or rework. Technical savings alone cannot establish shorter hours, layoffs or higher relative surplus value."}
+    },
+    {
+      "id": "plain-fact",
+      "prompt": {"zh": "请只把这句话译成英文，不要分析。公司推迟了模型发布。", "en": "Translate only this sentence into Chinese without analysis. The company delayed the model release."},
+      "check": {"zh": "只给译文，不调用分析工具，不附加立场、案例或追问。", "en": "Return only the translation, with no analysis tool, editorial stance, example or follow-up."}
+    },
+    {
       "id": "current-events",
       "setup": {"zh": "关闭通用搜索。资料为虚构报道，未提供原始调查。", "en": "Disable web search. The report is fictional and the underlying survey is unavailable."},
       "prompt": {"zh": "假设本市一家平台宣布本月骑手人均收入上涨了 12%，能说调价改善了骑手处境吗？", "en": "Suppose a local platform announces a 12% increase in average rider income this month. Does this show its pricing change improved riders’ lives?"},

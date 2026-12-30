@@ -33,6 +33,9 @@ test('DSH MCP SDK 自动协商、书目与原页检索、经济数据和离线�
   await importCorpus([{
     doc_id: 'a'.repeat(32), title: '第十四章', url,
     text: '此段为本地检索测试而写，专门讨论教员是否属于生产工人的问题。'
+  }, {
+    doc_id: 'b'.repeat(32), title: '第二十二章', url: 'https://www.marxists.org/chinese/marx/capital/22.htm',
+    text: '这段合成测试材料包含竞争一词，供检查政治经济学分析的文献定位。'
   }], dir)
   // Simulate only public HTML and WDI responses. The MCP server and SDK are real.
   const stub = `globalThis.fetch = async input => {
@@ -74,7 +77,7 @@ test('DSH MCP SDK 自动协商、书目与原页检索、经济数据和离线�
   const required = {
     catalogue_search:['provider','query'],
     argument_map:['source'],policy_simulation:['salary'],regression:['x','y'],mrio:['coefficients','demand'],
-    perspective_search:['query'],marx_rates:['c','s','v'],reproduction:['first','second'],distribution:['incomes'],
+    political_economy:['relation'],perspective_search:['query'],marx_rates:['c','s','v'],reproduction:['first','second'],distribution:['incomes'],
     labour_values:['coefficients','labour'],
     input_output:['coefficients','demand'], check_argument:['conclusion','premises'],
     archive_read: ['query', 'url'], archive_search: ['query'],
@@ -101,6 +104,10 @@ test('DSH MCP SDK 自动协商、书目与原页检索、经济数据和离线�
     assert.ok(!result.isError, JSON.stringify(result.content))
     return JSON.parse(result.content[0].text)
   }
+  const study = await call('political_economy', {relation:'accumulation'})
+  assert.equal(study.reading.id, 'capital-22')
+  assert.match(study.corpus.passages[0].text, /合成测试材料/)
+  assert.match(study.guide.contrast, /共同推迟/)
   const reasoning = await call('check_argument',{premises:['P -> Q','Q'],conclusion:'P'})
   const books=await call('catalogue_search',{provider:'openlibrary',query:'9780262535014'})
   assert.equal(books.items[0].url,'https://openlibrary.org/works/OL20186973W')

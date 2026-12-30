@@ -4,7 +4,7 @@ const OnHome = React.createContext(false)
 const prompts = [
   {
     label: '时事', question: '平台价格战，谁在承担成本？',
-    text: '请从政治经济学角度分析近期外卖平台的价格竞争。先核实时间、地点和报道来源，再分别分析消费者、骑手、商家和平台承担的成本。比较两种解释，指出哪些数据能检验它们。无法核实时请明确说明。',
+    text: '近期外卖平台打价格战，顾客少付的钱从哪里来？请核实一起具体案例，沿一笔订单的补贴和结算规则，解释平台、商家和骑手各自能决定什么。假如骑手单价没变，哪些证据能说明他们是否承担了成本？未核实的环节请标明。',
     icon: 'M4 4h13a2 2 0 0 1 2 2v14H5a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1ZM3 18c0-1.1.9-2 2-2h14M8 4v7l3-2 3 2V4'
   },
   {
@@ -21,7 +21,7 @@ const prompts = [
 const englishPrompts = [
   {
     label: 'Current events', question: 'Who pays for a delivery price war?',
-    text: 'Analyse recent price competition between delivery platforms. Establish the time, location and sources. Explain who bears the costs among consumers, riders, restaurants and platforms. Compare two explanations and identify evidence to test them. Flag anything you cannot verify.'
+    text: 'Who pays for a customer discount in a recent delivery price war? Verify a specific case. Trace the subsidy and settlement of one order to explain what the platform, restaurant and courier each control. If pay per delivery stays the same, how could we tell whether couriers bear any cost? Flag gaps in the evidence.'
   },
   {
     label: 'Close reading', question: 'What makes a commodity mysterious?',

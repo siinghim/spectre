@@ -111,7 +111,7 @@ test('外置库拔出、换盘、重新接入时不误写，MCP 同一进程恢�
   for (const name of [
     'labs.mjs','vendor/ml-matrix.cjs','vendor/logi-operations.mjs','vendor/argdown.cjs',
     'argument.mjs','advanced.mjs','policy.mjs','catalog/policy-data.json','epwt.mjs','guide.mjs','catalog/perspectives.json','marx-models.mjs','catalog/resource-sites.json',
-    'discovery.mjs','books25.mjs','papers25.mjs',
+    'discovery.mjs','books25.mjs','papers25.mjs','political-economy.mjs',
     'corpus.mjs', 'mcp.mjs', 'library.mjs', 'catalog/library.json', 'search.mjs', 'bilingual.mjs', 'catalog/library.en.json',
     'archive.mjs', 'public-request.mjs', 'catalog/international.json', 'research.mjs', 'indicators.mjs'
   ]) {

@@ -49,6 +49,47 @@ test('手机离线页仅使用一个通过 CSP 校验的内联脚本', t => {
     assert.ok(page.includes('id="' + tab + '"'))
 })
 
+test('手机普通对话复用桌面分析方法，圆桌发言和主持不带入这段指令', t => {
+  const dir = temp(t)
+  run('android/prepare-assets.mjs', dir)
+  const script = new Script(read(join(dir, 'index.html')).match(/<script>([\s\S]*?)<\/script>/)[1])
+  const tutor = read('app/tutor.md').replace(/\r\n?/g, '\n')
+  const method = tutor.match(/^## 现实问题的政治经济学分析\n[\s\S]+?(?=^## )/m)[0].trim()
+
+  // Capture the generated page's WebMessagePort traffic without a WebView or API key.
+  const createElement = () => ({ append() {}, replaceChildren() {}, setAttribute() {}, addEventListener() {} })
+  const nodes = {}
+  const document = {
+    documentElement: {}, createElement, querySelectorAll: () => [],
+    getElementById: id => nodes[id] ??= createElement()
+  }
+  const calls = []
+  const port = { postMessage: message => calls.push(JSON.parse(message).value) }
+  const receive = (type, value) => port.onmessage({ data: JSON.stringify({ type, value }) })
+  const window = { addEventListener(type, fn) { this[type] = fn } }
+  script.runInNewContext({ document, window, localStorage: { getItem: () => null } })
+  window.message({ data: 'MARX', ports: [port] })
+  receive('model', 'test')
+
+  nodes.draft.value = '为什么自动化后工时没变？'
+  nodes.send.onclick()
+  const [system, question] = calls.shift()
+  assert.equal(system.role, 'system')
+  assert.ok(system.content.includes(method))
+  assert.match(system.content, /no tools or live web access/)
+  assert.doesNotMatch(system.content, /mcp__marx__|web_search/)
+  assert.equal(question.content, '为什么自动化后工时没变？')
+  receive('answer', '普通对话回复')
+
+  nodes.debate.onclick()
+  nodes.draft.value = '讨论工时'
+  nodes.send.onclick()
+  for (let i = 0; i < 3; i++) receive('answer', '模拟发言')
+  assert.equal(calls.length, 4)
+  assert.match(calls.at(-1)[0].content, /As moderator/)
+  for (const messages of calls) assert.doesNotMatch(JSON.stringify(messages), /现实问题的政治经济学分析|普通对话回复/)
+})
+
 test('只汇总发行附件，逐个校验，拒绝与 Windows 清单不符的安装程序', t => {
   const dir = temp(t)
   const output = join(dir, 'release')

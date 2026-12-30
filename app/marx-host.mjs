@@ -5,10 +5,12 @@ import { installRecall } from './memory-context.mjs'
 import { checkAnalysis } from './indicators.mjs'
 import { checkLookup } from './discovery.mjs'
 import { createRoundtable } from './roundtable.mjs'
+import { RoundtableStore } from './roundtable-store.mjs'
 
 // The UI and the preset each resolve the active project through the host.
 export const inject = ['webServer', 'workspaceRegistry', 'systemPrompt', 'agents', 'agentPresets']
 const invalid = () => { throw Object.assign(new Error('Invalid request'), {code:'INVALID'}) }
+const searchErrors=['SEARCH','SEARCH_CONFIG','SEARCH_QUOTA','SEARCH_TIMEOUT','EMPTY_SEARCH','PREVIEW_EXPIRED']
 
 export function studyService(registry, store) {
   function owner(sessionId) {
@@ -57,10 +59,10 @@ export function jsonRoute(path, operation, stream = false) {
       try { data = JSON.parse(Buffer.concat(chunks).toString('utf8')) } catch { invalid() }
       if (!data || typeof data !== 'object' || Array.isArray(data)) invalid()
       if (peer.signal?.aborted) return send(403, {error:'FORBIDDEN'})
-      if (!stream) return send(200, await operation(data))
       const disconnected = new AbortController()
-      res.once('close',()=>disconnected.abort())
+      res.once?.('close',()=>disconnected.abort())
       const signal = peer.signal ? AbortSignal.any([peer.signal,disconnected.signal]) : disconnected.signal
+      if (!stream) return send(200, await operation(data,signal))
       const emit = event => {
         if (res.destroyed || peer.signal?.aborted) return
         if (!res.headersSent) res.writeHead(200, {'Content-Type':'application/x-ndjson; charset=utf-8','Cache-Control':'no-store'})
@@ -69,12 +71,13 @@ export function jsonRoute(path, operation, stream = false) {
       try {
         await operation(data,signal,emit)
       } catch(error) {
-        const allowed=['BUSY','INVALID','CONFIG','QUOTA','SEARCH','EMPTY_SEARCH','TOO_FEW','HOST']
+        const allowed=['BUSY','INVALID','CONFIG','QUOTA','TOO_FEW','HOST','STORAGE','CONFLICT',...searchErrors]
         emit({type:'error',code:allowed.includes(error.code)?error.code:error.name==='TimeoutError'?'TIMEOUT':'MODEL'})
       }
       if (!res.destroyed) res.end()
     } catch (error) {
-      const status = new Map([['SCOPE',403],['CONFLICT',409],['INVALID',400],['BUSY',429],['OFFLINE',503]]).get(error.code)
+      if (res.destroyed) return
+      const status = searchErrors.includes(error.code)?503:new Map([['SCOPE',403],['CONFLICT',409],['INVALID',400],['BUSY',429],['OFFLINE',503]]).get(error.code)
       send(status || 500, {error:status ? error.code : 'UNAVAILABLE'})
     }
   } }
@@ -138,9 +141,11 @@ export function archiveService() {
 }
 
 export function apply(ctx) {
-  const roundtable = createRoundtable(ctx)
+  const roundtable = createRoundtable(ctx,new RoundtableStore(join(process.env.DSH_HOME,'marx-roundtables.sqlite')))
   ctx.effect(() => () => roundtable.close())
   ctx.effect(() => ctx.webServer.register(jsonRoute('/marx/roundtable/info', roundtable.info)))
+  ctx.effect(() => ctx.webServer.register(jsonRoute('/marx/roundtable/search', roundtable.search)))
+  ctx.effect(() => ctx.webServer.register(jsonRoute('/marx/roundtable/history', roundtable.history)))
   ctx.effect(() => ctx.webServer.register(jsonRoute('/marx/roundtable/stop', roundtable.stop)))
   ctx.effect(() => ctx.webServer.register(jsonRoute('/marx/roundtable', roundtable.run, true)))
   const store = new MemoryStore(join(process.env.DSH_HOME, 'marx-memory.sqlite'))

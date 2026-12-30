@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { randomUUID } from 'node:crypto'
 import { setImmediate as nextTick } from 'node:timers/promises'
 import { createRoundtable } from '../app/roundtable.mjs'
 import schools from '../app/roundtable-schools.json' with {type:'json'}
@@ -97,8 +98,8 @@ test('单轮英文讨论只查询显式关键词，过滤重复、带凭据和�
   const f=fixture({sources:[row,row,{url:'https://example.org/no-excerpt',title:'No excerpt'},{url:'http://example.org/'},{url:'https://user@example.org/'},
     {url:'javascript:void(0)'},{url:'https://example.org:8900/'},{url:'https://example.org/other',summary:'Second excerpt'}]})
   await f.run({query:'  working time  ',rounds:1,lang:'en'})
-  assert.deepEqual(f.probes,[route.provider])
-  assert.deepEqual(f.searches,[{query:'working time',llmProvider:route.provider,maxResults:5}])
+  assert.deepEqual(f.probes,[undefined])
+  assert.deepEqual(f.searches,[{query:'working time',maxResults:5}])
   assert.equal(f.calls.length,4)
   assert.equal(f.calls.at(-1).tag,'host')
   assert.deepEqual(userData(f.calls.at(-1)).replies,[])
@@ -141,7 +142,7 @@ test('缺少模型或显式联网没有证据时停止，不在未核实状态�
   assert.deepEqual(missing.calls,[])
   for(const ready of [false,true]) {
     const f=fixture({ready})
-    await assert.rejects(f.run({query:'public query'}),{code:ready?'EMPTY_SEARCH':'SEARCH'})
+    await assert.rejects(f.run({query:'public query'}),{code:ready?'EMPTY_SEARCH':'SEARCH_CONFIG'})
     assert.equal(f.searches.length,ready?1:0)
     assert.deepEqual(f.calls,[])
     assert.equal(f.events.some(e=>e.type==='done'),false)
@@ -210,6 +211,102 @@ test('明确停止只影响本次会议，即使连接仍打开也不安排下�
   assert.equal(f.calls.length,6)
   assert.equal(f.events.at(-1).type,'done')
   assert.throws(()=>f.table.stop({meetingId:null}),{code:'INVALID'})
+})
+
+test('公开关键词可独立预览，开会复用原摘要，改词或伪造预览时不隐式再次计费',async t=>{
+  const query='工时调查'
+  const f=fixture({sources:[{url:'https://example.org/hours',snippet:'工时数据'}]})
+  t.after(()=>f.table.close())
+  const {previewId,sources}=await f.table.search({query})
+  assert.equal(f.calls.length,0)
+  assert.deepEqual(f.table.history({action:'list'}),{items:[]})
+  for(const options of [{query:'新词',previewId},{query,previewId:randomUUID()},{query,previewId,engine:'openalex'}])
+    await assert.rejects(f.run(options),{code:'PREVIEW_EXPIRED'})
+  for(const options of [{query:''},{query:'a\nb'},{query,engine:'unknown'}])
+    await assert.rejects(f.table.search(options),{code:'INVALID'})
+  await assert.rejects(f.run({query,previewId,sources}),{code:'INVALID'})
+  assert.equal(f.calls.length,0)
+  await f.run({query,previewId})
+  assert.deepEqual(f.searches,[{query,maxResults:5}])
+  assert.deepEqual(userData(f.calls[0]).sources,sources)
+})
+
+test('同题不同会议隔离，连续追加只参考本场最近一轮，保留历次追问、来源、发言与总结',async t=>{
+  let version=1
+  const f=fixture({respond:tag=>[visible(version+'-'+tag),done],sources:[{url:'https://example.org/report',snippet:'材料'}]})
+  t.after(()=>f.table.close())
+  const list=()=>f.table.history({action:'list'}).items
+  const open=id=>f.table.history({action:'open',id})
+  await f.run({query:'公开资料'})
+  const id=list()[0].id
+  const first=open(id)
+  assert.equal(first.batches[0].turns.length,7)
+  await f.run({meetingId:randomUUID(),rounds:1,materials:'另一场保密材料'})
+  assert.equal(list().length,2)
+  const other=list()[0].id
+  assert.notEqual(id,other)
+  let after=base.meetingId
+  for(version=2;version<=5;version++){
+    const before=f.calls.length
+    const next={meetingId:randomUUID(),continueId:id,after,focus:'  追问'+version+'  '}
+    await f.table.run(next,null,()=>{})
+    const calls=f.calls.slice(before)
+    assert.deepEqual(calls.map(c=>c.tag),['reply:marx','reply:keynes','reply:neo','host'])
+    for(const [i,call] of calls.entries()){
+      const packet=userData(call)
+      assert.equal(packet.round,version+1)
+      assert.equal(packet.focus,'追问'+version)
+      assert.equal(packet.previous.focus,version===2?'':'追问'+(version-1))
+      assert.deepEqual(packet.sources,first.sources)
+      assert.equal(packet.previous.summary,(version-1)+'-host')
+      assert.deepEqual(packet.previous.statements.map(x=>x.text),base.ids.map(seat=>(version-1)+'-reply:'+seat))
+      assert.doesNotMatch(JSON.stringify(packet),/另一场保密材料|meetingId|continueId|:opening:/)
+      if(i<3)assert.equal(packet.replies,undefined)
+      else assert.equal(packet.replies.length,3)
+    }
+    assert.deepEqual(open(id).batches[0],first.batches[0])
+    assert.equal(list()[0].rounds,version+1)
+    assert.equal(list()[0].id,id)
+    await assert.rejects(f.table.run({...next,meetingId:randomUUID()},null,()=>{}),{code:'CONFLICT'})
+    after=next.meetingId
+  }
+  assert.equal(f.searches.length,1)
+  assert.equal(open(other).batches.length,1)
+  const count=f.calls.length
+  for(const bad of [{focus:'x'.repeat(1001)},{history:[]},{ids:base.ids},{materials:'别的材料'}]){
+    await assert.rejects(f.table.run({continueId:id,after,meetingId:randomUUID(),focus:'',...bad},null,()=>{}),{code:'INVALID'})
+  }
+  assert.equal(f.calls.length,count)
+  assert.deepEqual(f.table.history({action:'delete',id:other}),{removed:true})
+  assert.throws(()=>open(other),{code:'CONFLICT'})
+  assert.equal(open(id).batches.length,5)
+})
+
+test('停止会保留已完成的发言，运行中不可删除，无发言的追加失败不破坏原记录',async t=>{
+  let fail=false
+  const f=fixture({respond:()=>fail?[done]:undefined})
+  t.after(()=>f.table.close())
+  let id
+  await assert.rejects(f.table.run(base,null,ev=>{
+    if(ev.type==='start')id=ev.id
+    if(ev.type==='turn'){
+      assert.throws(()=>f.table.history({action:'delete',id}),{code:'BUSY'})
+      f.table.stop({meetingId:base.meetingId})
+    }
+  }),{name:'AbortError'})
+  const open=()=>f.table.history({action:'open',id})
+  const saved=open()
+  assert.equal(saved.batches[0].problem,'STOP')
+  assert.equal(saved.batches[0].turns.length,1)
+  assert.equal(saved.batches[0].rounds,1)
+  const next={continueId:id,after:base.meetingId,meetingId:randomUUID(),focus:''}
+  fail=true
+  await assert.rejects(f.table.run(next,null,()=>{}),{code:'TOO_FEW'})
+  assert.deepEqual(open(),saved)
+  fail=false
+  await f.table.run({...next,meetingId:randomUUID()},null,()=>{})
+  assert.equal(open().batches.length,2)
+  assert.equal(open().batches[1].finished,true)
 })
 
 test('14 个双语席位都能独立使用各自的研究视角和检验问题',async()=>{

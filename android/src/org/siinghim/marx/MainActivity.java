@@ -130,7 +130,7 @@ public final class MainActivity extends Activity {
         reader.evaluateJavascript("window.readerBack && window.readerBack()", result -> {
             if ("true".equals(result) || isFinishing() || isDestroyed()) return;
             new AlertDialog.Builder(this)
-                .setMessage("退出后临时对话和密钥会清除，笔记会保留。\nExit and discard temporary chats and the API key? Notes will remain.")
+                .setMessage("退出后普通对话和密钥会清除，已保存的圆桌记录和笔记会保留。\nExit and discard regular chats and the API key? Saved roundtables and notes will remain.")
                 .setNegativeButton(android.R.string.cancel,null)
                 .setPositiveButton("退出 / Exit",(dialog, which) -> finish()).show();
         });

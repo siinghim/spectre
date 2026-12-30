@@ -102,6 +102,8 @@ test('默认启动叠加 MARX 外观，--classic 独立保留共读预设', () =
   assert.match(base, /id: tool-web[\s\S]*search: true\s+fetch: false/)
   assert.match(base, /id: web-deepseek-api\s+config:\s+sendOriginalQuestion: false/)
   assert.match(base, /default:\s*gongdu\b/)
+  assert.match(base, /prefix: .*readFileSync\(process\.env\.MARX_TUTOR, 'utf8'\)/)
+  assert.match(base, /allow: \[.*\bmcp__marx__political_economy\b/)
   assert.doesNotMatch(base, /marx-ui|ui-brand-official/)
   const patch = read('marx.patch.yml')
   assert.match(patch, /id:\s*ui-brand-official\s+disabled:\s*true\b/)
@@ -114,15 +116,17 @@ test('默认启动叠加 MARX 外观，--classic 独立保留共读预设', () =
     "syncBuiltinESMExports()",
     "registerHooks({resolve(id, context, next) {",
     "  if (!id.endsWith('/dsh/lib/bin.js')) return next(id, context)",
-    "  const source = 'export function runCli(){console.log(JSON.stringify(process.argv))}'",
+    "  const source = 'export function runCli(){console.log(JSON.stringify({argv:process.argv,tutor:process.env.MARX_TUTOR}))}'",
     "  return {shortCircuit:true, url:'data:text/javascript,' + encodeURIComponent(source)}",
     "}})"
   ].join('\n')
   const path = name => fileURLToPath(new URL('../' + name, import.meta.url))
   function patches(...flags) {
-    const argv = JSON.parse(execFileSync(process.execPath, [
+    const {argv, tutor} = JSON.parse(execFileSync(process.execPath, [
       '--import', 'data:text/javascript,' + encodeURIComponent(stub), path('launch.mjs'), ...flags
     ], { encoding: 'utf8', env: { HTTPS_PROXY: 'http://localhost' }, windowsHide: true }))
+    assert.equal(tutor, path('app/tutor.md'))
+    assert.match(readFileSync(tutor, 'utf8'), /## 现实问题的政治经济学分析[\s\S]+mcp__marx__political_economy/)
     return argv.filter((_, i) => argv[i - 1] === '--patch')
   }
   assert.deepEqual(patches('--classic'), [path('app/cordis.patch.yml')])

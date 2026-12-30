@@ -63,7 +63,7 @@ marx
 2. Launch **MARX**. Choose **English** or **中文** and adjust the type size with **A− / A+**. The lesson, 34 reading notes, a directory of 64 sites and your notes work offline. Original texts and sites open online in an external browser.
 3. For online features, go to **Chat → Set up model**. Enter a model ID available to your account and your own [DeepSeek API key](https://platform.deepseek.com/), then choose **Use**. The phone connects directly to `api.deepseek.com` independently of your desktop account. Keep the key out of messages and notes.
 4. A conversation sends your question and up to four preceding exchanges. The phone includes **Roundtable**. Desktop DSH tools, pre-discussion web search, project memory and external text collections are desktop features. The key stays in memory while the app is in the background. Select **Clear key** when finished or press Back until you can confirm **Exit**.
-5. Chat and roundtable transcripts are temporary. Choose **Save to notes** before you leave or start another discussion. Notes save on the phone. Use **Notes → Export .txt** to back them up. Import appends UTF-8 text up to a total of 100,000 characters.
+5. Regular chat is temporary. Versions with **Meeting history** save roundtables on the phone. In older versions, choose **Save to notes** before leaving or starting another discussion. Use **Notes → Export .txt** to back up notes. Import appends UTF-8 text up to a total of 100,000 characters.
 
 ## 3　Try a question
 
@@ -75,7 +75,11 @@ marx
 
 > A delivery rider’s pay falls from ¥6 to ¥5 per order. Deliveries rise from three to four per hour. Has hourly pay risen? What else do we need to know if the rider spends two hours a day waiting unpaid?
 
-**Compare explanations.** Open **Roundtable** on the desktop or **Chat → Roundtable** on Android. Choose two to five of the 14 schools. Start with two schools and one round. Look at the evidence each asks for. Two rounds let them respond to one another. Budget for seats × rounds + one moderator call. Three seats over two rounds mean seven calls. Requests already sent may be billed even if you stop. Use **Export notes** on the desktop or **Save to notes** on Android before closing.
+**Compare explanations.** Open **Roundtable** on the desktop or **Chat → Roundtable** on Android. Choose two to five of the 14 schools. Start with two schools and one round. Look at the evidence each asks for. Two rounds let them respond to one another. Budget for seats × rounds + one moderator call. Three seats over two rounds mean seven calls. Requests already sent may be billed even if you stop.
+
+**Continue a meeting.** In versions with **Meeting history**, open any saved roundtable, optionally add a follow-up question and choose **Add a round**. Each additional round uses one call per seat plus one for the moderator. Back up the discussion with **Export notes** on desktop or **Save to notes** on Android. In older versions, back up before closing or changing topics.
+
+**Preview sources.** On desktop, use **Search now** if available. DSH web search may cost extra. OpenAlex searches academic papers without a key. Only the public keywords go to the selected search service.
 
 **Check the claims.** The rider earns ¥18 and then ¥20 per hour of deliveries. To include waiting time in the hourly average, find out how many hours the rider spends making deliveries each day and whether those hours already include waiting. Try **Resources → Tools** on a computer for input–output calculations and argument checks. Use **Library & data → Data** to look up indicators, inspect sources and export CSV files. All seats use a common model. Check quotations and numbers independently.
 
@@ -87,7 +91,7 @@ The provider receives submitted questions, relevant conversation history and dis
 | --- | --- |
 | Windows | Exit first. Back up `.local-data` and, if present, `.corpus` and `corpus.local.json` in the program folder. Back up any external collection separately. Each version installs in its own directory. Copy your data before first launch if needed. Verify the new version, then remove the old directory and the matching shortcut in `shell:programs`. |
 | Ubuntu | Back up `.local-data` and `.corpus` under `~/.local/share/marx/` or, if an absolute `XDG_DATA_HOME` is set, under its `marx/` folder. Stop MARX before copying. Use the same apt command with the newer file. `sudo apt remove gongdu-marx` leaves your user data and any bootstrap runtime in place. |
-| Android | Export notes before updating. Install the newer APK signed with the same certificate over the existing app. Uninstalling or clearing storage deletes local notes. Check the source if signatures differ before considering removal. |
+| Android | Back up roundtables and export notes before updating. Install the newer APK signed with the same certificate over the existing app. Uninstalling or clearing storage deletes local notes and roundtables. Check the source if signatures differ before considering removal. |
 
 - **Windows says the folder already exists** — The installer keeps existing folders intact. Try opening the existing `MARX.exe`. To reinstall the same version, exit, back up your data and move the old folder first.
 - **Blank screen or inactive controls on Android** — Update Android System WebView and Chrome, exit completely and reopen.

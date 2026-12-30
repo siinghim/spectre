@@ -13,6 +13,8 @@ button:disabled{opacity:.52}
 .tools,.mode{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
 .tools button,.pill{min-height:42px}
 #model,#progress{flex:1;min-width:8em}
+#history{flex:1;min-width:9em;max-width:100%;min-height:42px;padding:6px 8px;background:#fffdf7;border:1px solid var(--line);border-radius:4px;color:inherit;font:inherit}
+#archiveStatus{color:var(--red)}
 #seats label{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
 #seats small{display:block;margin-left:29px;color:var(--muted);line-height:1.5}
 #seats input{width:18px;height:18px;vertical-align:middle;accent-color:var(--red);margin:0 10px 0 0}

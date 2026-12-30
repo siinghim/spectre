@@ -16,6 +16,10 @@ const read = path => readFileSync(new URL(path, import.meta.url), 'utf8').replac
 const json = obj => JSON.stringify(obj).replaceAll('<', '\\u003c')
 const sites = JSON.parse(read('../app/catalog/resource-sites.json'))
 const schools = JSON.parse(read('../app/roundtable-schools.json'))
+// Share the analysis method with desktop, without its tool or memory instructions.
+const method = read('../app/tutor.md').split(/(?=^## )/m)
+  .find(section => section.startsWith('## 现实问题的政治经济学分析\n'))?.trim()
+if (!method?.includes('\n')) throw new Error('Missing political economy section in tutor.md')
 const {version} = JSON.parse(read('../package.json'))
 const license = read('../LICENSE')
 for (const href of [...catalog.map(b => b.url), ...sites.flatMap(s => s.links.map(l => l[2]))]) {
@@ -50,6 +54,7 @@ sub('/*__INDEX__*/', [
   'const booksEn = '+json(englishCatalog),
   'const sites = '+json(sites),
   'const schools = '+json(schools),
+  'const analysisMethod = '+json(method),
   'const version = '+json(version),
   'const license = '+json(license),
   'const search = ('+createBilingualSearch.toString()+')(books,booksEn,('+createSearch.toString()+'))'
