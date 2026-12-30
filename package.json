@@ -1,0 +1,18 @@
+{
+  "name": "gongdu-marx",
+  "private": true,
+  "version": "2.6.0-preview.1",
+  "description": "MARX · 共读 | 基于 DeepSeek Harness 的时事分析、政治经济学圆桌与原著共读",
+  "type": "module",
+  "engines": { "node": "^24.22.3 || >=26.13.1" },
+  "scripts": {
+    "start": "node launch.mjs",
+    "test": "node --test test/*.mjs",
+    "build": "node app/build-reader.mjs && node app/build-ui.mjs",
+    "classic": "node launch.mjs --classic",
+    "mcp": "node app/mcp.mjs"
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh": "0.4.0-rc.1"
+  }
+}

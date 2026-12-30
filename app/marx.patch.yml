@@ -1,0 +1,11 @@
+# Front end only. The unbranded --classic entry still uses cordis.patch.yml.
+- id: ui-brand-official
+  disabled: true
+# Keep the first study workspace in the portable profile, even on systems
+# without a discoverable Documents folder. Existing workspaces stay in place.
+- id: workspace-controller
+  config:
+    documentsDirectory: !!js process.env.DSH_HOME
+- insert:
+    - id: marx-ui
+      name: './marx-ui/index.js'

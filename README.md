@@ -1,102 +1,48 @@
-# Spectre — 马克思主义政治经济学智能问答系统
+# MARX · 读懂经济与社会
 
-基于 RAG（检索增强生成）的马克思主义文献知识库与对话应用。本地 FAISS 向量索引 + 大语言模型（DeepSeek/OpenAI 兼容），让经典理论可检索、可对话、可分析。
+MARX 是一款政治经济学智能体。你可以直接提问，分析时事和社会现象，也可以查原著、做算例、组织共读。例如，外卖平台打价格战，消费者省下的钱由谁承担？用「时事」追问骑手、商家和平台各自的处境，用「圆桌」比较不同学派的解释，再找数据检验。
 
-## 架构
+本仓库的 `master` 分支维护基于 DeepSeek Harness 的 MARX。原有 Spectre 版本及其历史保留在 [legacy 分支](https://github.com/siinghim/spectre/tree/legacy)。
 
-```
-前端 (Next.js 14)  ──SSE──▶  FastAPI 后端  ──stream──▶  LLM API
-                                  │
-                                  ├── mia/retriever  ── FAISS 向量检索
-                                  ├── mia/rag         ── 上下文构建 + 提示词
-                                  └── mia/indexer     ── 增量索引 / 全量重建
-```
+## 从 GitHub 源码启动
 
-## 数据流水线
+安装带有 npm 的 Node.js（24.x 从 24.22.3 起，或 26.13.1 及以上），在仓库根目录运行以下命令。
 
-```
-爬取 (marxists.org) → 清洗 (HTML/PDF 提取) → 分块 → 向量嵌入 → FAISS 索引
-                                     ↓
-                              增量模式 / 断点续传
+```sh
+npm install --ignore-scripts --no-audit --no-fund
+node launch.mjs
 ```
 
-## 快速开始
+Windows 用户也可以双击 **开始共读.cmd**。如需桌面窗口，在 Windows x64 上使用 PowerShell 7 运行 `& .\desktop\build.ps1`，再双击生成的 **MARX.exe**。构建步骤见[开发说明](docs/开发说明.md)。仓库不包含预编译的桌面程序、安装包、私人会话或本机文献库。
 
-### 环境
+## 开始使用
 
-- Python 3.10+ (推荐 3.12)
-- Node.js 24+
-- CUDA (可选，加速 embedding)
+| 用途 | 入口 |
+| --- | --- |
+| 打开 Windows 桌面端 | 双击 **MARX.exe**。首次运行按提示配置模型。 |
+| 分析社会事件 | 在首页点「时事」编辑提问，或从首页「圆桌」、左栏「多智能体圆桌」进入讨论。 |
+| 在浏览器中共读 | 双击 **开始共读.cmd**。与桌面版共用个人资料，请一次使用一个入口。 |
+| 离线练习 | 打开 [共读练习.html](共读练习.html)，无需模型账号。 |
+| 找网站或读原著 | 在客户端点「资源总览」，也可以打开[政治经济学导航](docs/MARX-政治经济学导航.html)。 |
+| 查使用方法 | [使用指南](docs/使用指南.md) · [文献库管理](docs/语料管理.md) |
 
-### 安装
+Windows 便携版内含 Node 与 Harness，完整解压到可写目录后启动。源码版需先安装运行环境，参阅[源码版安装说明](docs/使用指南.md#源码版安装和浏览器入口)。
 
-```bash
-# Python 依赖
-pip install -r requirements.txt
+## 2.6.0-preview.1 多智能体圆桌
 
-# 前端依赖
-cd web && npm install
-```
+从 14 个学派中选择 2 至 5 席。各席共用 DeepSeek Harness（DSH）的默认模型，分别生成初评。选「两轮交锋」还可让各席读完初评再相互回应。主持人归纳分歧和需要查证的事实。MARX 负责安排发言，不创建 DSH 原生 Team 会话。
 
-### 启动
+模型调用可能计费，3 席两轮加主持人预计调用 7 次。会前检索默认关闭，开启后只把填写的公开关键词发给搜索服务。议题、材料和检索摘要会发给模型服务商。讨论仅在本窗口临时保留，关闭前请「导出纪要」。详见[圆桌使用说明](docs/使用指南.md#多智能体圆桌)。
 
-```bash
-# 设置 API Key (或在前端设置面板中配置)
-export DEEPSEEK_API_KEY=your_key
+## 文件放在哪里
 
-# 一键启动
-./start.sh
+- **app** 存放智能体、界面、工具和书目。对话指令见 [tutor.md](app/tutor.md)，书目见 [catalog](app/catalog/)。
+- **docs** 保存使用说明、资料导航和许可证。开发目录另有开发说明、验收记录与预览图。
+- **desktop** 和 **test** 在源码版中分别保存桌面构建脚本和测试。
+- **发布包** 在打包后按版本号保存 Windows 便携版、源码版和校验值。分发给普通用户时只需发送文件名带 **win-x64.zip** 的压缩包。
 
-# 或指定端口
-./start.sh 8888
-```
+请将 MARX.exe、同目录下的三个 DLL、launch.mjs 和运行依赖一起保留。当前文献库可独立设置，程序不自动导入旧版本的文献。
 
-访问 `http://localhost:3000` 即可使用。
+## 个人资料
 
-### 数据构建
-
-```bash
-# 1. 爬取 marxists.org 中文站
-python scripts/crawl.py --out data/mia_raw --resume --max-pages 2000
-
-# 2. 增量清洗
-python scripts/clean.py --root data/mia_raw --out data/mia_clean --incremental
-
-# 3. 构建/重建索引
-python scripts/index.py --docs data/mia_clean/docs_clean.jsonl --out data/mia_index --rebuild
-```
-
-## 项目结构
-
-```
-spectre/
-├── mia/              # 共享库 (11 模块)
-│   ├── schemas.py    # 数据模型
-│   ├── config.py     # YAML 配置 + 环境变量
-│   ├── crawler.py    # 爬虫 (resume/断点续传)
-│   ├── cleaner.py    # 文本清洗 (增量模式)
-│   ├── chunker.py    # 文本分块
-│   ├── embedder.py   # BAAI/bge-m3 嵌入封装
-│   ├── indexer.py    # FAISS 索引 (增量/重建)
-│   ├── retriever.py  # 向量检索 + 过滤去重
-│   ├── rag.py        # RAG 编排
-│   └── llm_client.py # LLM 异步流式调用
-├── scripts/          # CLI 入口
-├── server/           # FastAPI 后端 (SSE 流式)
-├── web/              # Next.js 前端 (Chat UI)
-└── config.yaml       # 统一配置
-```
-
-## 致谢
-
-本项目的全部文献数据来源于 **[中文马克思主义文库](https://www.marxists.org/chinese/)**（Marxists Internet Archive Chinese Section）。
-
-中文马克思主义文库由来自世界各地的志愿者共同建设与维护，数十年如一日地翻译、校对、整理马克思主义经典著作和相关文献，为中文世界的理论研究者和学习者提供了无可替代的宝贵资源。本项目的诞生，离不开这些志愿者的无私奉献与辛勤付出。
-
-谨向中文马克思主义文库及所有志愿者致以最诚挚的敬意和感谢。
-
----
-
-"A spectre is haunting the internet — the spectre of Marx."
-
-—— Karl Marx & Friedrich Engels, *Manifesto of the Communist Party*, 1848
+会话、凭据和项目记忆保存在 .local-data。外置文献库通过 corpus.local.json 连接。两者均不随发行包分发。升级前先退出程序，保留原目录备份。在新目录中使用时只迁移自己的当前资料与配置。

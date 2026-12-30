@@ -1,0 +1,30 @@
+.mx-discovery {overflow:auto;overscroll-behavior:contain;flex:1;min-height:0;padding:16px 24px 24px;overflow-wrap:anywhere}
+.mx-find-choices {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.mx-shelf .mx-find-choices button {display:flex;align-items:start;flex-direction:column;text-align:left;padding:9px 10px;color:var(--marx-ink);background:var(--marx-sheet)}
+.mx-find-choices small {font:12px/1.5 "Segoe UI",sans-serif;color:var(--marx-muted)}
+.mx-shelf .mx-find-choices button:is(:hover,[aria-pressed=true]) {border-color:var(--marx-red);color:var(--marx-red)}
+.mx-shelf .mx-find-choices [aria-pressed=true] {box-shadow:inset 0 -2px var(--marx-red)}
+.mx-find-line {display:flex;gap:8px;margin:15px 0 6px;align-items:stretch}
+.mx-find-line input {min-width:0;flex:1}
+.mx-shelf .mx-find-line input {margin:0;font-size:15px}
+.mx-find-line button {white-space:nowrap}
+.mx-discovery button:disabled {opacity:.58;cursor:default}
+.mx-shelf .mx-discovery button.mx-fill {padding:0;border:0;text-decoration:underline;text-underline-offset:3px}
+.mx-discovery .mx-links {justify-content:flex-start;flex-wrap:wrap;gap:4px 16px;margin-block:7px}
+.mx-find-example {background:var(--marx-sheet);border:1px solid var(--marx-rule);padding:13px 16px;border-radius:9px;margin:16px 0}
+.mx-discovery .mx-count {margin:3px 0}
+.mx-find-status:not(:empty) {color:var(--marx-bronze);padding:12px 0}
+.mx-find-row,.mx-classics>div {border-top:1px solid var(--marx-rule);padding:10px 0}
+.mx-discovery .mx-classics>div {display:flex;gap:4px 14px;align-items:baseline;flex-wrap:wrap;justify-content:space-between}
+.mx-classics small {color:var(--marx-muted);font-size:13px}
+.mx-discovery .mx-find-out {padding:10px 0;border-top:1px solid var(--marx-rule)}
+.mx-r-body nav button.mx-discover-open {display:flex;align-items:center;gap:5px;color:var(--marx-red);margin-inline-start:auto;font-weight:600}
+@media (max-width:575px) {
+  .mx-discovery {padding:13px 15px 18px}
+  .mx-find-choices {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mx-shelf .mx-find-choices button {padding:5px 10px}
+  .mx-shelf .mx-sections button {padding-inline:6px}
+}
+@container resource (max-width:720px) {
+  .mx-r-body nav button.mx-discover-open {margin-inline-start:0}
+}

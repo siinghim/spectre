@@ -1,0 +1,485 @@
+[
+  {
+    "id": "marx",
+    "zh": "马克思主义政治经济学",
+    "en": "Marxian political economy",
+    "q": "工资上涨会让利润率下降吗？把技术、工资和资本周转分开看。",
+    "question": "Must a wage rise lower profitability? Separate technology, wages and turnover.",
+    "sites": [
+      "MIA",
+      "UMass",
+      "Historical Materialism",
+      "David Harvey",
+      "Michael Roberts Blog",
+      "Monthly Review",
+      "clptheory"
+    ],
+    "data": [
+      "epwt_rnatcur",
+      "epwt_labshare",
+      "epwt_rhonatcur",
+      "epwt_delta"
+    ],
+    "tools": [
+      "labour_values",
+      "marx_rates",
+      "reproduction",
+      "input_output"
+    ],
+    "tags": "资本论 价值 利润率 马克思 Marx surplus capital profit",
+    "readings": [
+      "marxian-political-economy",
+      "marx-profit-rate-en",
+      "marx-reproduction-1-en"
+    ]
+  },
+  {
+    "id": "social",
+    "zh": "马克思主义哲学与阶级分析",
+    "en": "Marxist philosophy and class",
+    "q": "如何区分剥削、支配和分配不平等？先画论证图，再找反例。",
+    "question": "How do exploitation, domination and unequal distribution differ? Map a claim and test a counterexample.",
+    "sites": [
+      "SEP",
+      "MIA",
+      "Argdown",
+      "Jacobin"
+    ],
+    "data": [
+      "wage_jobs",
+      "labour_share",
+      "gini"
+    ],
+    "tools": [
+      "argument_map",
+      "check_argument",
+      "distribution"
+    ],
+    "tags": "马克思主义 分析马克思主义 哲学 阶级 剥削 socialism class analytical marxism exploitation",
+    "readings": [
+      "sep-exploitation",
+      "sep-marxism-analytical",
+      "sep-marx",
+      "sep-alienation"
+    ]
+  },
+  {
+    "id": "classical",
+    "zh": "古典政治经济学",
+    "en": "Classical political economy",
+    "q": "比较优势的成立需要哪些条件？专业化的收益由谁获得？",
+    "question": "What assumptions does comparative advantage require, and who benefits from specialisation?",
+    "sites": [
+      "Econlib",
+      "OECD",
+      "Centro Sraffa",
+      "clptheory",
+      "EH.net"
+    ],
+    "data": [
+      "trade",
+      "agri",
+      "manufacturing"
+    ],
+    "tools": [
+      "labour_values",
+      "mrio",
+      "distribution"
+    ],
+    "tags": "李嘉图 斯密 比较优势 Ricardo Smith comparative advantage",
+    "readings": [
+      "ricardo-wages"
+    ]
+  },
+  {
+    "id": "structural",
+    "zh": "结构主义与依附理论",
+    "en": "Structuralism and dependency theory",
+    "q": "同一件出口商品的增加值留在哪些地区？两种理论各自如何解释？",
+    "question": "Where does the value added in an exported product accrue? Contrast the two explanations.",
+    "sites": [
+      "ECLAC",
+      "Tricontinental",
+      "OECD",
+      "EXIO",
+      "JWSR",
+      "COW Trade"
+    ],
+    "data": [
+      "fdi",
+      "trade",
+      "manufacturing",
+      "jobs_ind"
+    ],
+    "tools": [
+      "mrio",
+      "input_output"
+    ],
+    "tags": "全球南方 世界体系 中心 外围 Prebisch Global South world systems",
+    "readings": [
+      "global-south-industry-zh",
+      "global-south-industry-en"
+    ]
+  },
+  {
+    "id": "keynes",
+    "zh": "凯恩斯与后凯恩斯主义",
+    "en": "Keynesian and Post-Keynesian economics",
+    "q": "投资减少会通过哪些渠道影响就业？哪几项数据能区分需求与供给解释？",
+    "question": "How does a fall in investment affect employment? What evidence distinguishes demand and supply explanations?",
+    "sites": [
+      "PKES",
+      "Godley",
+      "OpenStax"
+    ],
+    "data": [
+      "investment",
+      "unemployment",
+      "consumption",
+      "gov",
+      "credit"
+    ],
+    "tools": [
+      "regression",
+      "policy_simulation"
+    ],
+    "tags": "凯恩斯主义 有效需求 货币 SFC Keynes demand",
+    "readings": [
+      "ee-post-keynesian"
+    ]
+  },
+  {
+    "id": "feminist",
+    "zh": "女性主义经济学",
+    "en": "Feminist economics",
+    "q": "如果家务劳动转为有偿服务，GDP 与总劳动时间会怎样变化？",
+    "question": "If unpaid care becomes a paid service, what changes in GDP and total hours worked?",
+    "sites": [
+      "Women",
+      "IAFFE",
+      "World Bank",
+      "SEP"
+    ],
+    "data": [
+      "care_f",
+      "care_m",
+      "participation_f",
+      "participation_m"
+    ],
+    "tools": [
+      "policy_simulation",
+      "distribution"
+    ],
+    "tags": "性别 女权主义 无酬 家务 照护 再生产 unpaid gender care",
+    "readings": [
+      "ee-feminist",
+      "sep-feminism-class"
+    ]
+  },
+  {
+    "id": "ecological",
+    "zh": "生态经济学",
+    "en": "Ecological economics",
+    "q": "一地减排是否伴随资源消耗向外转移？比较生产端与消费端。",
+    "question": "Could a drop in local emissions reflect displaced resource use? Compare production and consumption accounts.",
+    "sites": [
+      "Materials",
+      "EXIO",
+      "PyMRIO",
+      "Monthly Review"
+    ],
+    "data": [
+      "renewable",
+      "rent",
+      "trade"
+    ],
+    "tools": [
+      "mrio",
+      "input_output"
+    ],
+    "tags": "生态 环境 绿色 物质足迹 环境投入产出 ecology environment resource",
+    "readings": [
+      "ee-ecological"
+    ]
+  },
+  {
+    "id": "institutional",
+    "zh": "制度经济学",
+    "en": "Institutional economics",
+    "q": "劳动合同和集体谈判制度如何影响工资？还需要哪些制度证据？",
+    "question": "How do contracts and collective bargaining affect pay? What institutional evidence is missing?",
+    "sites": [
+      "ILOSTAT",
+      "V-Dem",
+      "World Bank"
+    ],
+    "data": [
+      "labour_share",
+      "wage_jobs",
+      "vulnerable"
+    ],
+    "tools": [
+      "argument_map",
+      "regression"
+    ],
+    "tags": "制度主义 工会 产权 bargaining unions institutions",
+    "readings": [
+      "ee-institutionalist",
+      "rocca-labour-contract"
+    ]
+  },
+  {
+    "id": "neo",
+    "zh": "新古典经济学",
+    "en": "Neoclassical economics",
+    "q": "在什么假设下，工资与劳动的边际产出相关？平均产出能验证它吗？",
+    "question": "When do wages reflect marginal productivity? Can average output test that claim?",
+    "sites": [
+      "CORE Econ",
+      "HARK",
+      "PWT"
+    ],
+    "data": [
+      "productivity",
+      "hourly",
+      "labour_share"
+    ],
+    "tools": [
+      "regression",
+      "check_argument"
+    ],
+    "tags": "均衡 边际 效用 marginal equilibrium utility",
+    "readings": [
+      "ee-neoclassical"
+    ]
+  },
+  {
+    "id": "austrian",
+    "zh": "奥地利学派",
+    "en": "Austrian economics",
+    "q": "两条铁路选线，一条省钢材，另一条省工时。米塞斯和哈耶克各会追问什么？",
+    "question": "One railway route saves steel, another saves labour. What would Mises and Hayek each ask?",
+    "intro": "奥地利学派始于门格尔 1871 年的《国民经济学原理》，从个人选择和主观评价研究经济活动。米塞斯和哈耶克是后来的代表人物。在社会主义经济计算争论中，米塞斯追问，没有生产资料的市场价格，如何比较两条路线的成本？哈耶克关心，工地才知道的缺料情况，怎样及时影响其他人的决定？",
+    "introEn": "Austrian economics began with Carl Menger’s Principles of Economics in 1871. It starts from individual choices and subjective valuations. Two later figures took up different questions in the socialist calculation debate. Mises asked how to compare costs without market prices for capital goods. Hayek asked how a shortage known locally could inform decisions elsewhere.",
+    "compare": "planning",
+    "sites": [
+      "Exploring Economics",
+      "Econlib",
+      "Mises Institute",
+      "CibCom"
+    ],
+    "data": [
+      "inflation",
+      "credit",
+      "investment"
+    ],
+    "tools": [
+      "argument_map",
+      "check_argument"
+    ],
+    "tags": "奥地利 哈耶克 米塞斯 Hayek Mises prices 门格尔 庞巴维克 分散知识 经济计算 Menger Böhm-Bawerk dispersed knowledge 主观价值 边际效用",
+    "readings": [
+      "hayek-knowledge",
+      "mises-calculation",
+      "ee-austrian"
+    ]
+  },
+  {
+    "id": "behaviour",
+    "zh": "行为经济学",
+    "en": "Behavioural economics",
+    "q": "如何区分家庭储蓄的行为解释与收入约束？设计一个能区分两者的观察。",
+    "question": "How could we distinguish behavioural explanations of saving from income constraints?",
+    "sites": [
+      "Exploring Economics",
+      "HARK",
+      "oTree"
+    ],
+    "data": [
+      "consumption",
+      "gini"
+    ],
+    "tools": [
+      "argument_map",
+      "regression"
+    ],
+    "tags": "行为 选择 框架偏差 behavioral decision",
+    "readings": [
+      "ee-behavioral"
+    ]
+  },
+  {
+    "id": "evolution",
+    "zh": "演化经济学",
+    "en": "Evolutionary economics",
+    "q": "同一行业的技术如何扩散？研发支出和产出之间可能相隔多久？",
+    "question": "How does technology spread in a sector? What delays might separate R&D and output?",
+    "sites": [
+      "Exploring Economics",
+      "PWT",
+      "Mesa"
+    ],
+    "data": [
+      "rd",
+      "productivity",
+      "manufacturing"
+    ],
+    "tools": [
+      "regression",
+      "argument_map"
+    ],
+    "tags": "演化 创新 熊彼特 Schumpeter innovation",
+    "readings": [
+      "ee-evolutionary"
+    ]
+  },
+  {
+    "id": "complex",
+    "zh": "复杂性经济学",
+    "en": "Complexity economics",
+    "q": "一个部门的需求冲击怎样沿产业网络传递？固定系数模型遗漏了什么？",
+    "question": "How does a demand shock propagate across a network? What is missing from a fixed-coefficient model?",
+    "sites": [
+      "Mesa",
+      "OECD",
+      "PyMRIO"
+    ],
+    "data": [
+      "trade",
+      "jobs_srv",
+      "manufacturing"
+    ],
+    "tools": [
+      "input_output",
+      "mrio"
+    ],
+    "tags": "复杂 网络 多智能体 涌现 complexity networks agents",
+    "readings": [
+      "ee-complexity"
+    ]
+  },
+  {
+    "id": "distribution",
+    "zh": "分配与不平等研究",
+    "en": "Distribution and inequality",
+    "q": "基尼指数相近的社会，顶端收入份额也一定接近吗？先核对统计口径。",
+    "question": "Can economies with similar Gini indices have different top shares? Check definitions first.",
+    "sites": [
+      "WID",
+      "QuantEcon",
+      "OpenFisca"
+    ],
+    "data": [
+      "gini",
+      "top1",
+      "top10",
+      "bottom10",
+      "tax"
+    ],
+    "tools": [
+      "distribution",
+      "policy_simulation",
+      "regression"
+    ],
+    "tags": "分配 不平等 inequality gini wealth 财产",
+    "readings": [
+      "sep-socialism"
+    ]
+  },
+  {
+    "id": "planning",
+    "zh": "社会主义计算与经济计划",
+    "en": "Socialist calculation and planning",
+    "q": "投入产出表能回答哪些协调问题？再从价格、信息和决策权的角度反驳。",
+    "question": "What can an input–output table coordinate? Consider objections about prices, knowledge and decision rights.",
+    "intro": "比较两条铁路选线时，可以先按两套建设方案分别估算钢材、电力和工时需求，再检查现有产能。如果一种方案更省钢材，另一种更省工时，还要说明社会目标由谁决定，缺料消息怎样反馈，谁有权调整方案。",
+    "introEn": "Estimate steel, power and labour requirements for each railway route and check available capacity. If one route saves steel and the other saves labour, who sets the priorities? How are shortages reported, and who can revise the plan?",
+    "compare": "austrian",
+    "sites": [
+      "CibCom",
+      "Mises Institute",
+      "SEP",
+      "PyMRIO",
+      "Econlib"
+    ],
+    "data": [
+      "manufacturing",
+      "investment",
+      "gov"
+    ],
+    "tools": [
+      "input_output",
+      "argument_map",
+      "reproduction"
+    ],
+    "tags": "社会主义 计划 经济核算 计算 经济民主 米塞斯 calculation planning socialism",
+    "readings": [
+      "sep-socialism",
+      "ee-austrian",
+      "mises-calculation",
+      "hayek-knowledge"
+    ]
+  },
+  {
+    "id": "sraffa",
+    "zh": "斯拉法与古典剩余方法",
+    "en": "Sraffian economics and the surplus approach",
+    "q": "投入结构和直接劳动给定后，怎样计算总劳动量？要从这里过渡到生产价格还缺哪些条件？",
+    "question": "How much total labour does a product require? What else is needed to study prices of production?",
+    "sites": [
+      "Centro Sraffa",
+      "clptheory",
+      "OECD"
+    ],
+    "data": [
+      "epwt_rnatcur",
+      "epwt_rhonatcur"
+    ],
+    "tools": [
+      "labour_values",
+      "input_output",
+      "marx_rates"
+    ],
+    "tags": "古典 价值 斯拉法 生产价格 新李嘉图 sraffian production prices",
+    "readings": [
+      "ricardo-wages",
+      "marx-profit-rate-en"
+    ]
+  },
+  {
+    "id": "commons",
+    "zh": "知识公地与开放获取",
+    "en": "Knowledge commons and open access",
+    "q": "论文可以低成本复制，为什么读者仍要付费？谁负担编辑、保存和检索的成本？",
+    "question": "Why can a paper be cheap to copy yet expensive to read? Who pays for editing, preservation and discovery?",
+    "intro": "知识公地研究人们如何共同管理和使用知识资源。以《影子图书馆》为例，先查版本、馆藏和公开章节，再比较作者、出版商、图书馆与读者各自承担的成本和享有的权利。",
+    "introEn": "Knowledge commons research asks how communities govern and share knowledge. Start with Shadow Libraries. Compare editions, holdings and open chapters, then consider the costs and rights of authors, publishers, libraries and readers.",
+    "sites": [
+      "Commons",
+      "MIT Press",
+      "IViR",
+      "Ostrom",
+      "BOAI",
+      "MPG",
+      "openlibrary",
+      "gutenberg",
+      "arxiv",
+      "crossref"
+    ],
+    "data": [
+      "rd"
+    ],
+    "tools": [
+      "argument_map",
+      "check_argument"
+    ],
+    "tags": "图书 论文 查书 影子图书馆 共享 出版 开放获取 公共领域 数字公地 Shadow Libraries Karaganis knowledge commons open access institutional library books",
+    "readings": [
+      "commons-guide",
+      "commons-ostrom",
+      "commons-mit",
+      "commons-boai",
+      "commons-berlin"
+    ]
+  }
+]

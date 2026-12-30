@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.ico binary
+# The desktop build verifies these against the exact bytes in the SDK.
+docs/licenses/WebView2-*.txt -text

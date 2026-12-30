@@ -1,0 +1,73 @@
+.mx-memory-open {
+  display:inline-flex;align-items:center;gap:6px;flex:none;
+  border:0;border-radius:5px;background:none;color:var(--marx-red);
+  cursor:pointer;padding:5px 7px;white-space:nowrap;font-size:13px;line-height:1.4;
+}
+.mx-memory-open:hover,.mx-memory button:enabled:hover {background:var(--dsw-alias-interactive-bg-hover)}
+@container marx-home (max-width:600px) {
+  .mx-memory-open span {display:none}
+  .mx-memory-open {padding-inline:3px}
+}
+.mx-memory {
+  position:fixed;inset:0;box-sizing:border-box;margin:auto;padding:0;overflow:hidden;
+  width:min(580px,calc(100vw - 24px));height:min(650px,92dvh);max-height:92dvh;
+  color:var(--marx-ink);background:var(--marx-paper);
+  border:1px solid var(--marx-rule);border-radius:16px;
+  text-align:left;white-space:normal;overflow-wrap:anywhere;
+  font:14px/1.55 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+}
+.mx-memory[open] {display:flex;flex-direction:column}
+.mx-memory::backdrop {background:rgb(17 15 11 / 38%)}
+.mx-memory button {
+  flex:none;background:none;color:var(--marx-red);font:inherit;cursor:pointer;
+  border:0;border-radius:6px;padding:5px 9px;line-height:1.45;
+}
+.mx-memory button:disabled {cursor:default;opacity:.55}
+.mx-memory-open:focus-visible,.mx-memory :focus-visible {outline:2px solid var(--marx-red);outline-offset:2px}
+.mx-memory-row {display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.mx-memory-row > :first-child {margin-right:auto}
+.mx-memory-heading {padding:18px 22px 8px}
+.mx-memory h2 {font:700 24px/1.5 Georgia,"Songti SC","SimSun",serif;margin:0}
+.mx-memory-heading button {font:25px/1 Arial,sans-serif;color:var(--marx-muted)}
+.mx-memory-tabs {display:flex;gap:14px;padding:0 22px;border-bottom:1px solid var(--marx-rule)}
+.mx-memory-tabs button {
+  color:var(--marx-muted);padding:8px 4px;border-bottom:2px solid transparent;border-radius:0;
+}
+.mx-memory-tabs button[aria-pressed=true] {font-weight:600;color:var(--marx-red);border-bottom-color:currentColor}
+.mx-memory-body {flex:1;overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:16px 22px 24px}
+.mx-memory strong {font-size:16px;flex:1;min-width:84px}
+.mx-memory .mx-memory-toggle {display:inline-flex;align-items:center;gap:8px;padding-right:0;font-size:13px}
+.mx-memory-toggle:after {
+  content:"";box-sizing:border-box;width:32px;height:18px;border-radius:16px;
+  border:2px solid var(--marx-muted);background:var(--marx-sheet);border-right-width:16px;
+}
+.mx-memory-toggle[aria-checked=true]:after {border-color:var(--marx-red);border-right-width:2px;border-left-width:16px}
+.mx-memory p {margin:6px 0 12px}
+.mx-memory-help,.mx-memory-row span {font-size:13px;color:var(--marx-muted)}
+.mx-memory [role=alert],.mx-memory [role=alert] span {color:var(--marx-red)}
+.mx-memory textarea {
+  display:block;resize:vertical;width:100%;box-sizing:border-box;min-height:84px;max-height:32dvh;
+  border:1px solid var(--marx-rule);border-radius:9px;margin:14px 0 8px;
+  padding:11px 12px;background:var(--marx-sheet);font:inherit;color:inherit;
+}
+.mx-memory textarea::placeholder {color:var(--marx-muted);opacity:1}
+.mx-memory .mx-memory-save,.mx-memory .mx-memory-confirm {
+  background:var(--marx-red);color:var(--marx-paper);padding-inline:14px;
+}
+.mx-memory .mx-memory-save:enabled:hover,.mx-memory .mx-memory-confirm:enabled:hover {
+  background:var(--marx-red);filter:brightness(.92);
+}
+.mx-memory-count {margin-top:18px;border-bottom:1px solid var(--marx-rule);padding-block:6px}
+.mx-memory-notes {margin:0;padding:0;list-style:none}
+.mx-memory-notes li {border-bottom:1px solid var(--marx-rule);padding:12px 0;font-size:14px}
+.mx-memory-notes p {white-space:pre-wrap;line-height:1.7;margin:0 0 6px}
+.mx-memory-notes .mx-memory-row,.mx-memory-count {font-size:13px}
+@media(max-width:600px) {
+  .mx-memory-open span {display:none}
+  .mx-memory-open {padding-inline:3px}
+  .mx-memory-heading,.mx-memory-body,.mx-memory-tabs {padding-inline:15px}
+  .mx-memory-heading {padding-top:11px}
+  .mx-memory-body {padding-top:10px}
+  .mx-memory-tabs {gap:9px}
+  .mx-memory-tabs button {flex:0 1 auto}
+}

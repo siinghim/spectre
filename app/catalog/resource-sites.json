@@ -1,0 +1,1164 @@
+[
+  {
+    "id": "MIA",
+    "abbr": "MIA",
+    "name": "马克思主义文库",
+    "nameEn": "Marxists Internet Archive",
+    "topic": "双语原著与版本对照",
+    "topicEn": "Bilingual sources and editions",
+    "links": [
+      [
+        "马克思著作目录",
+        "Works of Karl Marx in Chinese",
+        "https://www.marxists.org/chinese/marx/index.htm"
+      ],
+      [
+        "恩格斯著作目录",
+        "Works of Friedrich Engels in Chinese",
+        "https://www.marxists.org/chinese/engels/index.htm"
+      ],
+      [
+        "《资本论》第一卷目录",
+        "Capital, Vol. I · Contents in Chinese",
+        "https://www.marxists.org/chinese/marx/capital/index.htm"
+      ],
+      [
+        "《资本论》第二卷目录",
+        "Capital, Vol. II · Contents in Chinese",
+        "https://www.marxists.org/chinese/marx-engels/24/index.htm"
+      ],
+      [
+        "《资本论》第三卷目录",
+        "Capital, Vol. III · Contents in Chinese",
+        "https://www.marxists.org/chinese/marx-engels/25/index.htm"
+      ],
+      [
+        "检索中文马克思主义文库",
+        "Search the Chinese archive",
+        "https://www.marxists.org/chinese/search/index.html"
+      ]
+    ]
+  },
+  {
+    "id": "UT Austin",
+    "abbr": "UT",
+    "name": "得克萨斯大学奥斯汀分校",
+    "nameEn": "University of Texas at Austin",
+    "topic": "克利弗逐节导读《资本论》",
+    "topicEn": "Harry Cleaver’s study guide to Capital",
+    "links": []
+  },
+  {
+    "id": "David Harvey",
+    "abbr": "DH",
+    "name": "大卫·哈维",
+    "nameEn": "David Harvey",
+    "topic": "《资本论》精读与价值论",
+    "topicEn": "Reading Capital and value theory",
+    "links": [
+      [
+        "《资本论》视频课程",
+        "Reading Capital video lectures",
+        "https://davidharvey.org/reading-capital/"
+      ]
+    ]
+  },
+  {
+    "id": "Michael Roberts Blog",
+    "abbr": "MR",
+    "name": "迈克尔·罗伯茨博客",
+    "nameEn": "Michael Roberts Blog",
+    "topic": "罗伯茨与哈维论价值规律",
+    "topicEn": "Roberts and Harvey on the law of value",
+    "links": []
+  },
+  {
+    "id": "Historical Materialism",
+    "abbr": "HM",
+    "name": "《历史唯物主义》",
+    "nameEn": "Historical Materialism",
+    "topic": "《资本论》中的劳动契约",
+    "topicEn": "The labour contract in Capital",
+    "links": []
+  },
+  {
+    "id": "Exploring Economics",
+    "abbr": "EE",
+    "name": "探索经济学",
+    "nameEn": "Exploring Economics",
+    "topic": "经济学流派比较与导读",
+    "topicEn": "Compare schools of economic thought",
+    "links": [
+      [
+        "比较经济学各流派",
+        "Compare schools of economic thought",
+        "https://www.exploring-economics.org/en/orientation/"
+      ]
+    ]
+  },
+  {
+    "id": "Econlib",
+    "abbr": "EL",
+    "name": "经济学与自由文库",
+    "nameEn": "Library of Economics and Liberty",
+    "topic": "李嘉图、米塞斯与哈耶克原著",
+    "topicEn": "Ricardo, Mises and Hayek",
+    "links": [
+      [
+        "李嘉图《政治经济学及赋税原理》目录",
+        "Ricardo’s Principles of Political Economy and Taxation · Contents",
+        "https://www.econlib.org/library/Ricardo/ricP.html"
+      ],
+      [
+        "比较优势的争论",
+        "History of comparative advantage",
+        "https://www.econlib.org/library/Columns/Teachers/comparative.html"
+      ],
+      [
+        "奥地利学派简史",
+        "Austrian school overview",
+        "https://www.econlib.org/library/Enc/AustrianSchoolofEconomics.html"
+      ]
+    ]
+  },
+  {
+    "id": "CORE Econ",
+    "abbr": "CORE",
+    "name": "CORE Econ · 经济 2.0",
+    "nameEn": "CORE Econ · The Economy 2.0",
+    "topic": "雇主权力与最低工资",
+    "topicEn": "Employer power and minimum wages",
+    "links": [
+      [
+        "6.13 最低工资（中文）",
+        "6.13 Minimum wages · Chinese",
+        "https://books.core-econ.org/the-economy/microeconomics/zh/06-firm-and-employees-13-minimum-wage.html"
+      ],
+      [
+        "6.13 最低工资（英文）",
+        "6.13 Minimum wages · English",
+        "https://books.core-econ.org/the-economy/microeconomics/06-firm-and-employees-13-minimum-wage.html"
+      ]
+    ]
+  },
+  {
+    "id": "Tricontinental",
+    "abbr": "TRI",
+    "name": "三大洲社会研究所",
+    "nameEn": "Tricontinental: Institute for Social Research",
+    "topic": "全球南方的产业政策",
+    "topicEn": "Industrial policy in the Global South",
+    "links": []
+  },
+  {
+    "id": "WID",
+    "abbr": "WID",
+    "name": "世界不平等数据库",
+    "nameEn": "World Inequality Database",
+    "topic": "收入与财富分布",
+    "topicEn": "Income and wealth distribution",
+    "links": [
+      [
+        "收入与财富分布数据库（中文）",
+        "Income and wealth data · Chinese",
+        "https://wid.world/zh/data-cn/"
+      ],
+      [
+        "中国的收入与财富不平等（英文）",
+        "Income and wealth inequality in China",
+        "https://wid.world/country/china/"
+      ]
+    ]
+  },
+  {
+    "id": "ILOSTAT",
+    "abbr": "ILO",
+    "name": "国际劳工组织统计数据库",
+    "nameEn": "ILOSTAT",
+    "topic": "劳动收入占国内生产总值比重",
+    "topicEn": "Labour income share of GDP",
+    "links": [
+      [
+        "可持续发展目标指标 10.4.1 说明",
+        "SDG indicator 10.4.1 · Methodology",
+        "https://ilostat.ilo.org/databases/ilosdg/description/"
+      ],
+      [
+        "劳动收入份额下降的趋势",
+        "The declining labour income share",
+        "https://ilostat.ilo.org/blog/the-declining-labour-income-share/"
+      ],
+      [
+        "工会密度与集体谈判覆盖率",
+        "Union density and collective bargaining",
+        "https://ilostat.ilo.org/databases/irdata/description/"
+      ]
+    ]
+  },
+  {
+    "id": "World Bank",
+    "abbr": "WB",
+    "name": "世界银行开放数据",
+    "nameEn": "World Bank Open Data",
+    "topic": "失业率与基尼指数",
+    "topicEn": "Unemployment and the Gini index",
+    "links": [
+      [
+        "基尼指数（中文）",
+        "Gini index · Chinese",
+        "https://data.worldbank.org.cn/indicator/SI.POV.GINI"
+      ],
+      [
+        "基尼指数（英文）",
+        "Gini index · English",
+        "https://data.worldbank.org/indicator/SI.POV.GINI"
+      ],
+      [
+        "指标查询接口文档",
+        "Indicators API documentation",
+        "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation"
+      ],
+      [
+        "性别与无酬照护数据",
+        "Gender and unpaid care data",
+        "https://genderdata.worldbank.org/en/indicator/sg-tim-uwrk"
+      ],
+      [
+        "全球治理指标的方法",
+        "Governance indicator methodology",
+        "https://www.worldbank.org/en/publication/worldwide-governance-indicators/documentation"
+      ]
+    ]
+  },
+  {
+    "id": "OWID",
+    "abbr": "OWID",
+    "name": "用数据看世界",
+    "nameEn": "Our World in Data",
+    "topic": "每小时产出与高收入群体份额",
+    "topicEn": "Hourly output and top income shares",
+    "links": [
+      [
+        "每小时劳动产出（PWT）",
+        "Output per hour worked (PWT)",
+        "https://ourworldindata.org/grapher/labor-productivity-per-hour-pennworldtable"
+      ],
+      [
+        "税前收入最高 1% 人群收入份额（WID）",
+        "Pre-tax income share of the top 1% (WID)",
+        "https://ourworldindata.org/grapher/income-share-top-1-before-tax-wid-extrapolations"
+      ]
+    ]
+  },
+  {
+    "id": "12371",
+    "abbr": "党员",
+    "name": "共产党员网",
+    "nameEn": "12371.cn",
+    "topic": "《资本论》导读与《宣言》",
+    "topicEn": "Guide to Capital and the Manifesto",
+    "links": [
+      [
+        "《资本论》第一卷导读",
+        "Study guide to Capital, Vol. I",
+        "https://fuwu.12371.cn/2012/08/27/ARTI1346057516128576_all.shtml"
+      ],
+      [
+        "《共产党宣言》正文与序言",
+        "The Communist Manifesto and prefaces",
+        "https://news.12371.cn/2018/04/24/ARTI1524553638408468.shtml"
+      ]
+    ]
+  },
+  {
+    "id": "CSSN",
+    "abbr": "CSSN",
+    "name": "中国社会科学网",
+    "nameEn": "China Social Sciences Network",
+    "topic": "《资本论》版本与抽象劳动",
+    "topicEn": "Capital editions and abstract labour",
+    "links": [
+      [
+        "从手稿与版本重读《资本论》",
+        "Rereading Capital through its manuscripts and editions",
+        "https://www.cssn.cn/zx/mkszyzx/202507/t20250716_5886545.shtml"
+      ],
+      [
+        "抽象劳动研究",
+        "Research on abstract labour",
+        "https://www.cssn.cn/skgz/bwyc/202403/t20240307_5737220.shtml"
+      ],
+      [
+        "数理政治经济学",
+        "Mathematical political economy",
+        "https://www.cssn.cn/skgz/bwyc/202502/t20250227_5849370.shtml"
+      ]
+    ]
+  },
+  {
+    "id": "SWUFE",
+    "abbr": "西财",
+    "name": "西南财经大学 · 中国大学 MOOC",
+    "nameEn": "Southwestern University of Finance and Economics · MOOC",
+    "topic": "政治经济学课程与书目",
+    "topicEn": "Political economy course and readings",
+    "links": [
+      [
+        "《政治经济学》课程介绍与参考书目",
+        "Political economy syllabus and reading list",
+        "https://www.icourse163.org/course/SWUFE-1450180239"
+      ]
+    ]
+  },
+  {
+    "id": "SCUT",
+    "abbr": "SCUT",
+    "name": "华南理工大学学报（社会科学版）",
+    "nameEn": "Journal of South China University of Technology · Social Sciences",
+    "topic": "用户数据与数字劳动价值",
+    "topicEn": "User data and digital labour value",
+    "links": [
+      [
+        "数字劳动的价值与用户数据（网页）",
+        "Digital labour, value and user data (HTML)",
+        "https://html.rhhz.net/HNLGDXXBSKB/html/2022-3-25.htm"
+      ]
+    ]
+  },
+  {
+    "id": "BJUT",
+    "abbr": "BJUT",
+    "name": "北京工业大学学报（社会科学版）",
+    "nameEn": "Journal of Beijing University of Technology · Social Sciences",
+    "topic": "数字劳动与分配正义",
+    "topicEn": "Fair pay for digital labour",
+    "links": [
+      [
+        "数字劳动正义与成果分配（PDF）",
+        "Digital labour and the distribution of its rewards (PDF)",
+        "https://journal.bjut.edu.cn/bjgydxxbskb/cn/article/pdf/preview/10.12120/bjutskxb202501126.pdf"
+      ]
+    ]
+  },
+  {
+    "id": "UMass",
+    "abbr": "EPWT",
+    "name": "马萨诸塞大学 · 利润率数据",
+    "nameEn": "UMass · Profitability",
+    "topic": "扩展宾大世界表与利润率研究",
+    "topicEn": "Extended Penn World Tables and profit rates",
+    "links": [
+      [
+        "数据与文档",
+        "Data and documentation",
+        "https://people.umass.edu/dbasu/data.html"
+      ],
+      [
+        "世界利润率交互图表",
+        "World profitability dashboard",
+        "https://dbasu.shinyapps.io/World-Profitability/"
+      ],
+      [
+        "美国利润率交互图表",
+        "US profitability dashboard",
+        "https://dbasu.shinyapps.io/Profitability/"
+      ]
+    ]
+  },
+  {
+    "id": "SEP",
+    "abbr": "SEP",
+    "name": "斯坦福哲学百科全书",
+    "nameEn": "Stanford Encyclopedia of Philosophy",
+    "topic": "剥削、阶级与分析马克思主义",
+    "topicEn": "Exploitation, class and analytical Marxism",
+    "links": []
+  },
+  {
+    "id": "PWT",
+    "abbr": "PWT",
+    "name": "格罗宁根大学 · 宾大世界表",
+    "nameEn": "Groningen · Penn World Table",
+    "topic": "产出、资本和生产率的跨国比较",
+    "topicEn": "Cross-country output, capital and productivity",
+    "links": [
+      [
+        "数据库与方法",
+        "Data and methods",
+        "https://www.rug.nl/ggdc/productivity/pwt/?lang=en"
+      ]
+    ]
+  },
+  {
+    "id": "OECD",
+    "abbr": "ICIO",
+    "name": "经合组织 · 跨国投入产出表",
+    "nameEn": "OECD · Inter-country input–output tables",
+    "topic": "跨境生产与全球价值链",
+    "topicEn": "Global value chains and production",
+    "links": [
+      [
+        "跨国投入产出表",
+        "Inter-country tables",
+        "https://www.oecd.org/en/data/datasets/inter-country-input-output-tables.html"
+      ],
+      [
+        "各国投入产出表",
+        "National tables",
+        "https://www.oecd.org/en/data/datasets/input-output-tables.html"
+      ]
+    ]
+  },
+  {
+    "id": "EXIO",
+    "abbr": "EXIO",
+    "name": "EXIOBASE 环境投入产出库",
+    "nameEn": "EXIOBASE",
+    "topic": "贸易隐含的资源消耗与环境影响",
+    "topicEn": "Material use and environmental footprints",
+    "links": [
+      [
+        "数据版本与使用条件",
+        "Releases and terms",
+        "https://exiobase.eu/"
+      ]
+    ]
+  },
+  {
+    "id": "ECLAC",
+    "abbr": "ECL",
+    "name": "联合国拉美经委会",
+    "nameEn": "UN ECLAC",
+    "topic": "普雷维什、中心与外围和结构异质性",
+    "topicEn": "Prebisch, centre and periphery, structural gaps",
+    "links": [
+      [
+        "普雷维什主要著作",
+        "Essential works",
+        "https://biblioguias.cepal.org/prebisch_en/essential-works"
+      ],
+      [
+        "结构异质性",
+        "Structural heterogeneity",
+        "https://biblioguias.cepal.org/prebisch_en/XXIcentury/structural-heterogeneity"
+      ]
+    ]
+  },
+  {
+    "id": "Women",
+    "abbr": "UNW",
+    "name": "联合国妇女署数据中心",
+    "nameEn": "UN Women Data Hub",
+    "topic": "性别差异与无酬劳动",
+    "topicEn": "Gender inequality and unpaid work",
+    "links": [
+      [
+        "性别数据门户",
+        "Gender data portal",
+        "https://data.unwomen.org/data-portal"
+      ]
+    ]
+  },
+  {
+    "id": "IAFFE",
+    "abbr": "IAF",
+    "name": "国际女性主义经济学协会",
+    "nameEn": "IAFFE",
+    "topic": "照护劳动、家庭与性别研究",
+    "topicEn": "Care work, households and gender",
+    "links": [
+      [
+        "《女性主义经济学》期刊介绍",
+        "Journal information",
+        "https://www.iaffe.org/feminist-economics-journal"
+      ]
+    ]
+  },
+  {
+    "id": "PKES",
+    "abbr": "PKES",
+    "name": "后凯恩斯主义经济学会",
+    "nameEn": "Post-Keynesian Economics Society",
+    "topic": "有效需求、分配与货币",
+    "topicEn": "Effective demand, distribution and money",
+    "links": [
+      [
+        "研究与活动",
+        "Research and events",
+        "https://www.postkeynesian.net/"
+      ]
+    ]
+  },
+  {
+    "id": "Godley",
+    "abbr": "SFC",
+    "name": "Godley 存量流量一致模型",
+    "nameEn": "Godley · SFC simulator",
+    "topic": "用 R 模拟部门资产负债表和流量",
+    "topicEn": "Simulate sectoral stocks and flows in R",
+    "links": [
+      [
+        "模型示例与参考文档",
+        "Examples and reference",
+        "https://gamrot.github.io/godley/"
+      ]
+    ]
+  },
+  {
+    "id": "Materials",
+    "abbr": "MF",
+    "name": "全球物质流研究",
+    "nameEn": "Materialflows.net",
+    "topic": "物质足迹与环境经济核算",
+    "topicEn": "Material footprints and environmental accounts",
+    "links": [
+      [
+        "方法与口径",
+        "Methods",
+        "https://www.materialflows.net/methods/"
+      ],
+      [
+        "环境经济核算",
+        "Environmental accounting",
+        "https://www.materialflows.net/environmental-economic-accounting/"
+      ]
+    ]
+  },
+  {
+    "id": "V-Dem",
+    "abbr": "V-D",
+    "name": "V-Dem 制度数据",
+    "nameEn": "V-Dem Institute",
+    "topic": "政治制度的跨国历史比较",
+    "topicEn": "Comparative political institutions",
+    "links": [
+      [
+        "版本与代码簿",
+        "Releases and codebook",
+        "https://www.v-dem.net/data/the-v-dem-dataset/"
+      ]
+    ]
+  },
+  {
+    "id": "QuantEcon",
+    "abbr": "QE",
+    "name": "QuantEcon 定量经济学",
+    "nameEn": "QuantEcon",
+    "topic": "收入分配与财富不平等的 Python 教程",
+    "topicEn": "Income and wealth inequality in Python",
+    "links": [
+      [
+        "洛伦兹曲线和基尼系数",
+        "Lorenz curve and Gini coefficient",
+        "https://intro.quantecon.org/inequality.html"
+      ]
+    ]
+  },
+  {
+    "id": "Mesa",
+    "abbr": "ABC",
+    "name": "Mesa 多智能体建模",
+    "nameEn": "Mesa",
+    "topic": "用 Python 研究个体互动与涌现",
+    "topicEn": "Agent interactions and emergent patterns",
+    "links": [
+      [
+        "模型教程",
+        "Modelling tutorials",
+        "https://mesa.readthedocs.io/stable/index.html"
+      ]
+    ]
+  },
+  {
+    "id": "HARK",
+    "abbr": "HA",
+    "name": "Econ-ARK 家庭决策模型",
+    "nameEn": "Econ-ARK · HARK",
+    "topic": "异质性家庭的消费与储蓄",
+    "topicEn": "Consumption and saving with heterogeneous agents",
+    "links": [
+      [
+        "HARK 工具包",
+        "HARK toolkit",
+        "https://github.com/econ-ark/HARK"
+      ]
+    ]
+  },
+  {
+    "id": "OpenStax",
+    "abbr": "OS",
+    "name": "OpenStax 开放教材",
+    "nameEn": "OpenStax",
+    "topic": "凯恩斯主义与支出产出模型",
+    "topicEn": "Keynesian analysis and expenditure models",
+    "links": [
+      [
+        "凯恩斯主义分析基础",
+        "Keynesian analysis",
+        "https://openstax.org/books/principles-economics-3e/pages/25-2-the-building-blocks-of-keynesian-analysis"
+      ],
+      [
+        "支出产出模型",
+        "Expenditure–output model",
+        "https://openstax.org/books/principles-macroeconomics-3e/pages/b-the-expenditure-output-model"
+      ]
+    ]
+  },
+  {
+    "id": "PyMRIO",
+    "abbr": "MRIO",
+    "name": "PyMRIO 多区域分析",
+    "nameEn": "PyMRIO",
+    "topic": "从贸易矩阵追溯生产与资源使用",
+    "topicEn": "Trace output and resource use across regions",
+    "links": [
+      [
+        "数学原理",
+        "Mathematical background",
+        "https://pymrio.readthedocs.io/en/stable/math.html"
+      ],
+      [
+        "项目源码",
+        "Project repository",
+        "https://github.com/IndEcol/pymrio"
+      ]
+    ]
+  },
+  {
+    "id": "gretl",
+    "abbr": "OLS",
+    "name": "gretl 计量经济学",
+    "nameEn": "gretl",
+    "topic": "回归、时间序列和面板数据",
+    "topicEn": "Regression, time series and panel data",
+    "links": [
+      [
+        "下载与安装",
+        "Downloads",
+        "https://gretl.sourceforge.net/"
+      ],
+      [
+        "命令手册",
+        "Commands",
+        "https://gretl.sourceforge.net/gretl-help/cmdref.html"
+      ]
+    ]
+  },
+  {
+    "id": "Argdown",
+    "abbr": "ARG",
+    "name": "Argdown 论证图",
+    "nameEn": "Argdown",
+    "topic": "主张、支持与反驳的结构",
+    "topicEn": "Map claims, support and objections",
+    "links": [
+      [
+        "论证图语法",
+        "Syntax",
+        "https://argdown.org/syntax/"
+      ],
+      [
+        "开发接口",
+        "Developer API",
+        "https://argdown.org/api/"
+      ]
+    ]
+  },
+  {
+    "id": "OpenFisca",
+    "abbr": "OF",
+    "name": "OpenFisca 政策模拟",
+    "nameEn": "OpenFisca",
+    "topic": "用教学模型比较税费与福利",
+    "topicEn": "Explore taxes and benefits in a fictional jurisdiction",
+    "links": [
+      [
+        "教学模型源码",
+        "Country template",
+        "https://github.com/openfisca/country-template"
+      ],
+      [
+        "接口与部署",
+        "API and deployment",
+        "https://openfisca.org/doc/openfisca-web-api/"
+      ]
+    ]
+  },
+  {
+    "id": "Monthly Review",
+    "abbr": "MRv",
+    "name": "《每月评论》",
+    "nameEn": "Monthly Review",
+    "topic": "生态马克思主义与不平等交换",
+    "topicEn": "Ecological Marxism and unequal exchange",
+    "links": [
+      [
+        "福斯特论马克思主义与生态学",
+        "Foster on Marxism and ecology",
+        "https://monthlyreview.org/articles/marxism-and-ecology/"
+      ],
+      [
+        "伊曼纽尔的不平等交换理论及其影响",
+        "Emmanuel’s theory of unequal exchange and its legacy",
+        "https://monthlyreview.org/articles/arghiri-emmanuel-and-unequal-exchange-past-present-and-future-relevance/"
+      ]
+    ]
+  },
+  {
+    "id": "JWSR",
+    "abbr": "JWSR",
+    "name": "《世界体系研究杂志》",
+    "nameEn": "Journal of World-Systems Research",
+    "topic": "世界体系分析与原材料贸易",
+    "topicEn": "World-systems analysis and raw material trade",
+    "links": [
+      [
+        "全球原材料贸易中的生态不平等交换",
+        "Ecologically unequal exchange in global raw material trade",
+        "https://jwsr.pitt.edu/ojs/jwsr/article/view/1298"
+      ],
+      [
+        "世界体系、地球系统与生态马克思主义",
+        "World-systems analysis, the Earth system and ecological Marxism",
+        "https://jwsr.pitt.edu/ojs/jwsr/article/view/989"
+      ],
+      [
+        "历期目录",
+        "Issue archive",
+        "https://jwsr.pitt.edu/ojs/jwsr/issue/archive"
+      ]
+    ]
+  },
+  {
+    "id": "Jacobin",
+    "abbr": "JAC",
+    "name": "《雅各宾》",
+    "nameEn": "Jacobin",
+    "topic": "分析马克思主义与历史唯物主义",
+    "topicEn": "Analytical Marxism and historical materialism",
+    "links": [
+      [
+        "G. A. 科恩与历史唯物主义",
+        "G. A. Cohen on historical materialism",
+        "https://jacobin.com/2022/04/marxism-materialism-history-ga-cohen-analytic-philosophy"
+      ],
+      [
+        "分析哲学如何理解资本主义",
+        "Capitalism through the lens of analytic philosophy",
+        "https://jacobin.com/2023/01/analytic-philosophy-marxism-capitalism-moral-individualism"
+      ]
+    ]
+  },
+  {
+    "id": "CibCom",
+    "abbr": "CIB",
+    "name": "CibCom 计划经济研究",
+    "nameEn": "CibCom",
+    "topic": "社会主义经济计算与控制论",
+    "topicEn": "Socialist economic calculation and cybernetics",
+    "links": [
+      [
+        "经济计划的数学方法入门",
+        "Mathematics for economic planning",
+        "https://cibcom.org/mathematics-to-plan-an-economy-an-introduction-to-cyber-socialist-calculation/"
+      ],
+      [
+        "全国自动化计算和信息处理系统方案 OGAS 2.0",
+        "OGAS 2.0 proposal for nationwide information processing",
+        "https://cibcom.org/national-automated-system-of-computation-and-information-processing-ogas-2-0/"
+      ]
+    ]
+  },
+  {
+    "id": "Centro Sraffa",
+    "abbr": "PS",
+    "name": "斯拉法研究与文献中心",
+    "nameEn": "Centro Sraffa",
+    "topic": "古典政治经济学、价格与分配",
+    "topicEn": "Classical political economy, prices and distribution",
+    "links": [
+      [
+        "斯拉法中心工作论文",
+        "Centro Sraffa working papers",
+        "https://www.centrosraffa.org/centrosraffaworkingpapers.aspx"
+      ],
+      [
+        "古典正常价格理论与可耗竭资源（PDF）",
+        "Classical normal prices and exhaustible resources (PDF)",
+        "https://www.centrosraffa.org/public/fad9728c-a081-45d7-86c9-d98699e5047f.pdf"
+      ]
+    ]
+  },
+  {
+    "id": "clptheory",
+    "abbr": "CLP",
+    "name": "clptheory 古典价格计算",
+    "nameEn": "clptheory · Classical prices",
+    "topic": "用 R 计算劳动价值、生产价格与利润率",
+    "topicEn": "Labour values, production prices and profit rates in R",
+    "links": [
+      [
+        "CRAN 软件包和手册",
+        "R package and reference manual on CRAN",
+        "https://cran.r-project.org/web/packages/clptheory/index.html"
+      ],
+      [
+        "巴苏的源代码与投入产出算例",
+        "Basu’s source code and input–output examples",
+        "https://github.com/dbasu-umass/clptheory"
+      ]
+    ]
+  },
+  {
+    "id": "Mises Institute",
+    "abbr": "MI",
+    "name": "米塞斯研究所",
+    "nameEn": "Mises Institute",
+    "topic": "奥地利学派与经济计算争论",
+    "topicEn": "The Austrian school and the calculation debate",
+    "links": [
+      [
+        "米塞斯论社会主义经济计算（在线阅读）",
+        "Mises on economic calculation under socialism (online text)",
+        "https://mises.org/online-book/collectivist-economic-planning/iii-economic-calculation-socialist-commonwealth"
+      ],
+      [
+        "著作介绍与下载",
+        "Book description and downloads",
+        "https://mises.org/library/book/economic-calculation-socialist-commonwealth"
+      ]
+    ]
+  },
+  {
+    "id": "oTree",
+    "abbr": "oT",
+    "name": "oTree 行为经济学实验",
+    "nameEn": "oTree · Behavioural experiments",
+    "topic": "公共品博弈、合作与搭便车",
+    "topicEn": "Public goods, cooperation and free riding",
+    "links": [
+      [
+        "公共品博弈实验编程教程",
+        "Programming a public goods experiment",
+        "https://www.otree.org/docs/en/latest/tutorial/part2.html"
+      ],
+      [
+        "课堂实验的组织方法",
+        "Running classroom experiments",
+        "https://www.otree.org/blog/otree-for-classroom-experiments/"
+      ]
+    ]
+  },
+  {
+    "id": "COW Trade",
+    "abbr": "COW",
+    "name": "战争相关因素项目 · 贸易数据",
+    "nameEn": "Correlates of War · Trade",
+    "topic": "双边贸易与国际政治经济学",
+    "topicEn": "Bilateral trade and international political economy",
+    "links": [
+      [
+        "1870–2014 年贸易数据与编码手册（第 4 版）",
+        "Trade flows, 1870–2014, and codebook (v4.0)",
+        "https://correlatesofwar.org/data-sets/bilateral-trade/"
+      ],
+      [
+        "国际关系数据目录",
+        "International relations data catalogue",
+        "https://correlatesofwar.org/data-sets/"
+      ]
+    ]
+  },
+  {
+    "id": "EH.net",
+    "abbr": "EH",
+    "name": "经济史学会 · 劳动史数据",
+    "nameEn": "Economic History Association · EH.net",
+    "topic": "美国工人生活与劳动条件调查",
+    "topicEn": "Historical US surveys of work and living conditions",
+    "links": [
+      [
+        "加州大学历史劳动统计项目与数据使用条件",
+        "UC Historical Labor Statistics Project and data terms",
+        "https://eh.net/database/historical-labor-statistics-project-series/"
+      ],
+      [
+        "经济史数据库目录",
+        "Economic history databases",
+        "https://eh.net/databases/"
+      ]
+    ]
+  },
+  {
+    "id": "openlibrary",
+    "abbr": "OL",
+    "name": "开放图书馆",
+    "nameEn": "Open Library",
+    "topic": "按书名、作者或 ISBN 查作品和版本",
+    "topicEn": "Find works and editions by title, author or ISBN",
+    "links": [
+      [
+        "查询作品与版本",
+        "Search works and editions",
+        "https://openlibrary.org/search"
+      ],
+      [
+        "《影子图书馆》作品记录",
+        "Shadow Libraries · catalogue",
+        "https://openlibrary.org/works/OL20186973W/Shadow_Libraries"
+      ]
+    ]
+  },
+  {
+    "id": "gutenberg",
+    "abbr": "PG",
+    "name": "古登堡计划",
+    "nameEn": "Project Gutenberg",
+    "topic": "免费电子书与政治经济学经典",
+    "topicEn": "Free ebooks and political economy classics",
+    "links": [
+      [
+        "免费电子书目录",
+        "Free ebook catalogue",
+        "https://www.gutenberg.org/ebooks/"
+      ],
+      [
+        "阅读与使用说明",
+        "Permissions and usage",
+        "https://www.gutenberg.org/policy/permission.html"
+      ]
+    ]
+  },
+  {
+    "id": "arxiv",
+    "abbr": "arXiv",
+    "name": "arXiv 预印本",
+    "nameEn": "arXiv",
+    "topic": "经济学与定量研究预印本",
+    "topicEn": "Economics and quantitative preprints",
+    "links": [
+      [
+        "经济学预印本",
+        "Economics preprints",
+        "https://arxiv.org/archive/econ"
+      ],
+      [
+        "查找预印本",
+        "Search arXiv",
+        "https://arxiv.org/search/"
+      ]
+    ]
+  },
+  {
+    "id": "crossref",
+    "abbr": "DOI",
+    "name": "Crossref 期刊论文",
+    "nameEn": "Crossref",
+    "topic": "期刊论文检索与 DOI 核对",
+    "topicEn": "Journal articles and DOI metadata",
+    "links": [
+      [
+        "查找 DOI",
+        "Look up DOI metadata",
+        "https://search.crossref.org/"
+      ],
+      [
+        "接口文档",
+        "REST API",
+        "https://www.crossref.org/documentation/retrieve-metadata/rest-api/"
+      ]
+    ]
+  },
+  {
+    "id": "WorldCat",
+    "abbr": "WC",
+    "name": "WorldCat 联合目录",
+    "nameEn": "WorldCat",
+    "topic": "按版本查附近图书馆的馆藏",
+    "topicEn": "Find an edition at a library",
+    "links": [
+      [
+        "世界馆藏检索",
+        "Library holdings",
+        "https://search.worldcat.org/"
+      ],
+      [
+        "《影子图书馆》馆藏",
+        "Shadow Libraries · holdings",
+        "https://search.worldcat.org/title/1002294853"
+      ]
+    ]
+  },
+  {
+    "id": "Google Books",
+    "abbr": "GB",
+    "name": "Google 图书",
+    "nameEn": "Google Books",
+    "topic": "查书名、目录与可用预览",
+    "topicEn": "Book details, contents and previews",
+    "links": [
+      [
+        "搜索图书",
+        "Find books",
+        "https://books.google.com/"
+      ],
+      [
+        "《影子图书馆》目录",
+        "Shadow Libraries · contents",
+        "https://books.google.com/books?id=SxdZDwAAQBAJ"
+      ]
+    ]
+  },
+  {
+    "id": "NLC",
+    "abbr": "国图",
+    "name": "中国国家图书馆",
+    "nameEn": "National Library of China",
+    "topic": "中文馆藏、译者与版本线索",
+    "topicEn": "Chinese holdings, translators and editions",
+    "links": [
+      [
+        "馆藏与读者服务",
+        "Library and reader services",
+        "https://www.nlc.cn/"
+      ]
+    ]
+  },
+  {
+    "id": "MIT Press",
+    "abbr": "MIT",
+    "name": "麻省理工学院出版社",
+    "nameEn": "MIT Press",
+    "topic": "出版信息与开放版本",
+    "topicEn": "Publisher records and open editions",
+    "links": [
+      [
+        "《理解知识公地》",
+        "Understanding Knowledge as a Commons",
+        "https://mitpress.mit.edu/9780262516037/understanding-knowledge-as-a-commons/"
+      ]
+    ]
+  },
+  {
+    "id": "IViR",
+    "abbr": "IViR",
+    "name": "阿姆斯特丹大学信息法研究所",
+    "nameEn": "Institute for Information Law · Amsterdam",
+    "topic": "《影子图书馆》两章英文原文",
+    "topicEn": "Two chapters from Shadow Libraries",
+    "links": [
+      [
+        "第二章 · 影子图书馆的形成（PDF）",
+        "Chapter 2 · Library Genesis (PDF)",
+        "https://www.ivir.nl/publicaties/download/library_genesis.pdf"
+      ],
+      [
+        "第三章 · 馆藏数据研究（PDF）",
+        "Chapter 3 · Library Genesis in numbers (PDF)",
+        "https://www.ivir.nl/publicaties/download/library_genesis_numbers.pdf"
+      ]
+    ]
+  },
+  {
+    "id": "IA",
+    "abbr": "IA",
+    "name": "互联网档案馆",
+    "nameEn": "Internet Archive",
+    "topic": "数字化文献及按馆藏条件借阅的图书",
+    "topicEn": "Digitised texts and borrowing options",
+    "links": [
+      [
+        "数字文献馆藏",
+        "Texts collection",
+        "https://archive.org/details/texts"
+      ]
+    ]
+  },
+  {
+    "id": "PLOS",
+    "abbr": "PL",
+    "name": "公共科学图书馆",
+    "nameEn": "PLOS",
+    "topic": "开放获取期刊与跨学科论文",
+    "topicEn": "Open journals and interdisciplinary articles",
+    "links": [
+      [
+        "PLOS ONE",
+        "PLOS ONE",
+        "https://journals.plos.org/plosone/"
+      ],
+      [
+        "出版与许可说明",
+        "Publication licences",
+        "https://journals.plos.org/plosbiology/s/licenses-and-copyright"
+      ]
+    ]
+  },
+  {
+    "id": "NBER",
+    "abbr": "NBER",
+    "name": "美国国家经济研究局",
+    "nameEn": "NBER",
+    "topic": "经济学工作论文和研究线索",
+    "topicEn": "Economics working papers",
+    "links": [
+      [
+        "工作论文目录",
+        "Working papers",
+        "https://www.nber.org/papers"
+      ],
+      [
+        "工作论文元数据",
+        "Paper metadata",
+        "https://www.nber.org/research/data/nber-working-papers-and-chapters-metadata"
+      ]
+    ]
+  },
+  {
+    "id": "Ostrom",
+    "abbr": "OW",
+    "name": "奥斯特罗姆工作坊",
+    "nameEn": "Ostrom Workshop",
+    "topic": "知识公地的制度研究",
+    "topicEn": "Institutions and knowledge commons",
+    "links": []
+  },
+  {
+    "id": "BOAI",
+    "abbr": "OA",
+    "name": "布达佩斯开放获取倡议",
+    "nameEn": "Budapest Open Access Initiative",
+    "topic": "开放获取的定义与实践",
+    "topicEn": "Principles of open access",
+    "links": []
+  },
+  {
+    "id": "MPG",
+    "abbr": "柏林",
+    "name": "马克斯·普朗克学会",
+    "nameEn": "Max Planck Society",
+    "topic": "开放获取与柏林宣言",
+    "topicEn": "Open access and the Berlin Declaration",
+    "links": []
+  },
+  {
+    "id": "Commons",
+    "abbr": "合禾",
+    "name": "合禾联大 · 数字公地",
+    "nameEn": "Hehe · Digital commons",
+    "topic": "找书、版本、开放获取与数字公地",
+    "topicEn": "Finding books, versions and open access",
+    "links": [
+      [
+        "阅读指南",
+        "Reading guide",
+        "https://shadow-library-commons.vercel.app/#guide"
+      ],
+      [
+        "原始资料索引",
+        "Sources",
+        "https://shadow-library-commons.vercel.app/sources.html"
+      ]
+    ]
+  }
+]

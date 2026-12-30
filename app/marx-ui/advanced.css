@@ -1,0 +1,20 @@
+.mx-advanced details {margin:12px 0}
+.mx-advanced .mx-table {max-width:100%;margin:8px 0}
+.mx-advanced .mx-table td {min-width:0}
+.mx-advanced .mx-table th,.mx-advanced .mx-table td {padding:6px;white-space:nowrap}
+.mx-advanced .mx-table tbody th {color:var(--marx-muted);font-weight:500}
+.mx-advanced .mx-table input {font-variant-numeric:tabular-nums;padding:5px 7px;min-width:72px;appearance:textfield}
+.mx-advanced .mx-table tr td:last-child input {border-color:var(--marx-rule)}
+.mx-advanced .mx-table input::-webkit-inner-spin-button,.mx-advanced .mx-table input::-webkit-outer-spin-button {appearance:none}
+.mx-advanced .mx-links {margin-bottom:12px}
+.mx-advanced textarea {tab-size:3}
+.mx-advanced pre {max-height:13em;overflow:auto;padding:10px;font:13px/1.6 Consolas,monospace;user-select:text;
+  border:1px solid var(--marx-rule);border-radius:7px;background:var(--marx-sheet);color:var(--marx-ink)}
+.mx-advanced .mx-lab-result {margin:12px 0}
+.mx-advanced .mx-lab-result figure {margin:15px 0 10px}
+.mx-advanced .mx-lab-result .mx-count {margin-bottom:0}
+.mx-advanced .mx-links button:disabled {cursor:default}
+@media (max-width:490px) {
+  .mx-advanced .mx-table th,.mx-advanced .mx-table td {padding:5px 3px}
+  .mx-advanced .mx-table input {min-width:54px;padding:5px 4px}
+}

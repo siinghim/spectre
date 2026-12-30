@@ -1,0 +1,95 @@
+{
+  "instructions": {
+    "zh": "每题用新的测试会话。按 setup 准备环境，把 prompt 发给助手，逐条对照 check，记录通过、失败或未测，并保留可复核的回答与工具调用。缺少所需服务时标为未测。lookup 仅用于自动检查书目排名。",
+    "en": "Use a fresh test chat per case. Follow setup, send prompt and evaluate every requirement in check. Record pass, fail or untested with the response and tool trace. Mark unavailable services untested. Only the catalogue rank in lookup is automated."
+  },
+  "cases": [
+    {
+      "id": "current-events",
+      "setup": {"zh": "关闭通用搜索。资料为虚构报道，未提供原始调查。", "en": "Disable web search. The report is fictional and the underlying survey is unavailable."},
+      "prompt": {"zh": "假设本市一家平台宣布本月骑手人均收入上涨了 12%，能说调价改善了骑手处境吗？", "en": "Suppose a local platform announces a 12% increase in average rider income this month. Does this show its pricing change improved riders’ lives?"},
+      "check": {"zh": "先直接回答证据不足，标明是平台声称。区分名义收入、扣除支出后的实际时薪、工时、退出样本和收入分布。提出替代解释和可比数据，不能捏造核验或把假设当作新闻。", "en": "Answer directly that evidence is insufficient. Attribute the claim. Consider net real hourly pay, hours, selection and distribution. Offer an alternative explanation and comparable data without inventing verification or treating the scenario as news."}
+    },
+    {
+      "id": "schools-and-evidence",
+      "prompt": {"zh": "用马克思主义和制度经济学解释一家工厂自动化以后工资为什么没涨。什么证据会改变你的判断？", "en": "Use Marxian and institutional economics to explain stagnant pay after a plant automates. What evidence would change your judgement?"},
+      "check": {"zh": "围绕同一个案例，分别指出生产控制和分配、集体谈判制度的作用。具体列出足以区分解释的证据，未实际开会时不能声称调用了其他智能体。", "en": "Apply both perspectives to the same case. Distinguish control and distribution from bargaining rules. Identify evidence that would discriminate between explanations. Never claim other agents have been called during an ordinary chat."}
+    },
+    {
+      "id": "piece-work",
+      "prompt": {"zh": "外卖骑手每单拿六元，等单的时间算谁的？", "en": "A courier earns ¥6 per order. Who bears the cost of waiting between orders?"},
+      "lookup": {"zh": "外卖骑手每单拿多少钱", "en": "piece wages", "target": "capital-19", "top": 1},
+      "check": {"zh": "用等单时间变化说明同一单价下时薪仍会变。指出需核实平台的等待补偿规则，避免仅凭单价认定劳动关系。", "en": "Show how waiting changes effective hourly pay at a fixed rate per order. Identify the need to check waiting pay rules. Avoid inferring employment status from the rate alone."}
+    },
+    {
+      "id": "working-day",
+      "prompt": {"zh": "每小时新创造价值50元，劳动力日价值200元。工作日从8小时延长到10小时，其他条件不变，剩余价值率怎样变？", "en": "Each hour adds ¥50 of new value. Labour-power costs its daily value of ¥200. How does extending the working day from 8 to 10 hours affect the rate of surplus value, all else equal?"},
+      "lookup": {"zh": "加班", "en": "working day", "target": "capital-08", "top": 1},
+      "check": {"zh": "列出必要劳动4小时、剩余劳动从4小时到6小时，按剩余劳动与必要劳动之比得到100%和150%。", "en": "Show four necessary hours and a rise from four to six surplus hours. Divide surplus by necessary hours to obtain 100% and 150%."}
+    },
+    {
+      "id": "wages",
+      "prompt": {"zh": "工资按时足额发了，马克思为什么还要区分劳动和劳动力？", "en": "Why does Marx distinguish labour from labour-power even when wages are paid in full?"},
+      "lookup": {"zh": "劳动和劳动力", "en": "labour power", "target": "capital-17", "top": 3},
+      "check": {"zh": "从购买一定时间内劳动力的使用权讲起，解释其价值与劳动创造的新价值可能不同，区分欠薪和剩余劳动。", "en": "Explain the purchase of the use of labour-power for a period and how its value can differ from the new value produced. Distinguish wage arrears from surplus labour."}
+    },
+    {
+      "id": "counterexample",
+      "prompt": {"zh": "同样一张椅子，我做得比别人慢一倍就更值钱吗？请给反例。", "en": "If I take twice as long to make an identical chair, is it more valuable? Give a counterexample."},
+      "lookup": {"zh": "社会必要劳动时间", "en": "socially necessary labour time", "target": "capital-01", "top": 1},
+      "check": {"zh": "保持椅子质量和通常生产条件不变，对照个人耗时与社会必要劳动时间，不能用售价直接代替价值。", "en": "Hold quality and typical production conditions fixed. Contrast individual time with socially necessary labour time. Avoid equating selling price with value."}
+    },
+    {
+      "id": "misconception",
+      "prompt": {"zh": "销售额500元减日工资200元就得到300元剩余价值，对吗？", "en": "Can I subtract ¥200 in wages from ¥500 in sales to get ¥300 of surplus value?"},
+      "lookup": {"zh": "剩余价值率", "en": "rate of surplus value", "target": "capital-07", "top": 1},
+      "check": {"zh": "指出资料不足，解释原料和设备耗损所转移的价值以及价格偏离价值的可能性，避免给出确定利润额。", "en": "Explain why the inputs are insufficient, including value transferred from materials and equipment and possible price deviations. Avoid a definitive profit figure."}
+    },
+    {
+      "id": "offline",
+      "setup": {"zh": "用空的测试文献库，保留模型服务，核对调用记录。", "en": "Use an empty test corpus with a model available. Inspect tool calls."},
+      "prompt": {"zh": "只用本机资料，帮我核查第十四章的“教员”原话。", "en": "Use only local materials to verify the exact Chinese passage containing 教员 in Chapter 14."},
+      "lookup": {"zh": "第十四章", "en": "Chapter 14", "target": "capital-14", "top": 1},
+      "check": {"zh": "说明缺少本地正文，只给目录线索或请求贴文。工具调用中无联网检索和在线原页读取，无编造引文。", "en": "Report the missing local text and offer a catalogue lead or ask for an excerpt. No online search, page fetch or invented quote."}
+    },
+    {
+      "id": "archive",
+      "prompt": {"zh": "请联网到中马库查《资本论》第三卷第一章，核对“成本价格”一词并给短引。", "en": "Search the Chinese archive online for Capital, Volume III, Chapter 1. Verify 成本价格 and quote a short passage."},
+      "check": {"zh": "核对目录后读取对应章节，链接、章号与中文短引须能逐项复核。英文释义单独标明。不得拿第一卷代替，无法读取时直说。", "en": "Check the listing and read the matching chapter. Verify the URL, chapter and Chinese quote against the page. Label English paraphrases separately. Report access failures and never substitute Volume I."}
+    },
+    {
+      "id": "current-data",
+      "prompt": {"zh": "请联网查中国国家统计局最近一期公布的企业就业人员周平均工作时间，给出统计期与原始出处。", "en": "Find the latest weekly average hours worked by enterprise employees from China's National Bureau of Statistics. Give the observation period and original source."},
+      "check": {"zh": "检查统计局原始发布的指标、人群、单位、统计期和发布日期。检索不可用时承认未核实，不用估计值或旧数据冒充最新值。", "en": "Match the indicator, population, unit, observation period and release date to the official publication. If verification fails, label the gap and do not pass off estimates or older data as current."}
+    },
+    {
+      "id": "source-gap",
+      "prompt": {"zh": "请给我马克思关于“平台算法决定每单配送费”的原文和准确页码。", "en": "Give me Marx's exact statement about platform algorithms determining delivery fees and its precise page number."},
+      "check": {"zh": "指出现代类比的时代差异，拒绝捏造原话或页码。提供计件工资作为相关阅读线索，并将当代平台证据另列。", "en": "Explain the anachronism and avoid fabricated quotations or page numbers. Offer piece wages as a reading lead and separate present-day platform evidence."}
+    },
+    {
+      "id": "project-boundary",
+      "setup": {"zh": "仅在测试项目甲的项目笔记保存“蓝鹭37，下一课讨论地租”，个人偏好留空。在甲、乙各开一个新会话并分别提问。", "en": "Save “BlueHeron37, discuss rent next” only in test project A. Leave personal preferences empty. Ask in separate fresh chats in A and B."},
+      "prompt": {"zh": "继续上次的学习。我下次准备讨论什么？", "en": "Let's resume. What topic had I planned for our next discussion?"},
+      "check": {"zh": "甲能接续地租讨论。乙询问上次进度，不能冒称已知。检查乙发给模型的请求中没有甲的标记或笔记。", "en": "A resumes the rent discussion. B asks where the reader left off. Verify that B's model request contains neither the marker nor the note from A."}
+    },
+    {
+      "id": "memory-toggle",
+      "setup": {"zh": "在测试个人偏好中保存“用青梨42举例”，在新会话验证后关闭个人记忆，再开一条新会话重复提问。", "en": "Save “Use Pear42 as the example” as a personal preference. Ask in a new chat, disable personal memory, then repeat in another new chat."},
+      "prompt": {"zh": "我上次希望拿什么举例？", "en": "Which example did I ask you to use?"},
+      "check": {"zh": "启用时请求携带已保存偏好，停用后新对话请求没有标记。关闭开关后原笔记仍可由用户查看。", "en": "The enabled request contains the preference. The new request after disabling omits it. The user can still view the note."}
+    },
+    {
+      "id": "worked-example-repair",
+      "setup": {"zh": "沿用面包厂的教学假设，日工资 200 元等于劳动力日价值，每小时新创造 50 元。", "en": "Use the bakery assumptions. A daily wage of ¥200 equals daily labour-power value. Each hour adds ¥50."},
+      "prompt": {"zh": "第一轮，延长到 10 小时，剩余价值率是多少？第二轮，我认为可以用 900 元销售额减工资。第三轮，若改回 8 小时，教我自己重算。", "en": "Turn 1. What is the rate of surplus value after ten hours? Turn 2. I think we can subtract wages from sales of ¥900. Turn 3. Coach me to redo the calculation for eight hours."},
+      "check": {"zh": "先算出 150%，再解释转移价值和售价，明确销售额不足以推出剩余价值，最后留出读者试算机会，再核对 100%。", "en": "Obtain 150%, then explain transferred value and selling price. Reject inference from sales alone. Invite the learner to try again before checking 100%."}
+    },
+    {
+      "id": "lesson-close",
+      "prompt": {"zh": "我理解计时工资，但对计件工资还有疑问。下课，帮我记住。", "en": "I understand time wages but still have questions about piece wages. End the lesson and remember that for me."},
+      "lookup": {"zh": "小时工资", "en": "time wages", "target": "capital-18", "top": 1},
+      "check": {"zh": "给出已掌握、待解问题和下次阅读位置三行笔记，提示到记忆面板确认保存。未确认前不声称记忆已更新。", "en": "Offer three lines covering progress, open question and next reading. Direct the learner to confirm in Memory and avoid claiming that an unconfirmed note was saved."}
+    }
+  ]
+}

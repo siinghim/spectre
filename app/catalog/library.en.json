@@ -1,0 +1,274 @@
+[
+  {
+    "id": "wages",
+    "author": "Karl Marx",
+    "work": "Wages, Price and Profit",
+    "section": "Sections 7–11",
+    "tags": ["wages", "labour-power", "price", "profit", "surplus value", "surplus labour", "interest", "ground rent", "spinners", "Value, Price and Profit"],
+    "summary": "If workers receive the agreed wage and goods sell at their value, where does profit come from? Work through the spinner’s example, then see how rent and interest claim a share of surplus value."
+  },
+  {
+    "id": "wage-labour",
+    "author": "Karl Marx",
+    "work": "Wage Labour and Capital",
+    "section": "Introduction and text of the 1891 pamphlet",
+    "tags": ["wages", "wage labour", "capital", "labour", "labour-power", "Engels", "relative wages", "real wages"],
+    "summary": "When wages rise, do workers also receive a larger share of the new value they create? Start with Engels’s explanation of his choice of the term “labour-power”, then compare different measures of wages."
+  },
+  {
+    "id": "principles",
+    "author": "Friedrich Engels",
+    "work": "Principles of Communism",
+    "section": "Questions 1–4 · The rise of the proletariat",
+    "tags": ["communism", "proletariat", "bourgeoisie", "class", "Industrial Revolution", "workers", "introduction", "the left"],
+    "summary": "Does living on wages mean having a low income? Use Engels’s questions and answers to compare artisans and factory workers. What tools do they own, how do they earn a living and what risks do they face?"
+  },
+  {
+    "id": "manifesto",
+    "author": "Karl Marx and Friedrich Engels",
+    "work": "Manifesto of the Communist Party",
+    "section": "Chapter 1 · Bourgeois and Proletarians",
+    "tags": ["class", "class struggle", "bourgeoisie", "proletariat", "world market", "capitalism", "communism", "the left", "Communist Manifesto"],
+    "summary": "Why does making a single garment often involve several countries? Follow the growth of the world market and large-scale industry, then ask how workers develop common interests while competing with one another."
+  },
+  {
+    "id": "capital-01",
+    "author": "Karl Marx",
+    "work": "Capital, Volume I",
+    "section": "Chapter 1 · The Commodity",
+    "tags": ["commodities", "use value", "exchange value", "value", "dual character of labour", "concrete labour", "abstract labour", "socially necessary labour time", "commodity fetishism"],
+    "summary": "One person takes two hours to make a table and another takes all day. Is the second table worth more? Start with how people use and exchange goods to see why the social conditions of production matter when measuring value."
+  },
+  {
+    "id": "capital-02",
+    "author": "Karl Marx",
+    "work": "Capital, Volume I",
+    "section": "Chapter 2 · The Process of Exchange",
+    "tags": ["exchange", "commodity owners", "private property", "use value", "general equivalent", "money", "origins of money"],
+    "summary": "A vegetable grower needs shoes, but the shoemaker wants rice. How can they trade? Trace the exchanges between commodity owners to see how one commodity gradually becomes the general equivalent."
+  },
+  {
+    "id": "capital-03",
+    "author": "Karl Marx",
+    "work": "Capital, Volume I",
+    "section": "Chapter 3 · Money, or the Circulation of Commodities",
+    "tags": ["money", "price", "circulation of commodities", "measure of value", "means of circulation", "means of payment", "credit"],
+    "summary": "What does money do when a seller sets a price, a buyer pays at the till or a debt falls due? Follow a commodity through a sale to distinguish these functions, then explore how price relates to value."
+  },
+  {
+    "id": "capital-04",
+    "author": "Karl Marx",
+    "work": "Capital, Volume I",
+    "section": "Chapter 4 · The Transformation of Money into Capital",
+    "tags": ["capital", "money", "general formula for capital", "exchange of equivalents", "labour", "labour-power", "buying and selling labour-power", "wage labour", "means of production"],
+    "summary": "How does buying bread to eat differ from buying goods to resell? Focus on Section 3 and the historical conditions that led workers to depend on selling their labour-power for a living."
+  },
+  {
+    "id": "capital-05",
+    "author": "Karl Marx",
+    "work": "Capital, Volume I",
+    "section": "Chapter 5 · The Labour Process and the Valorisation Process",
+    "tags": ["labour process", "creation of value", "valorisation", "instruments of labour", "objects of labour", "labour-power", "surplus value"],
+    "summary": "When a spinner turns cotton into yarn, how much value comes from the raw material and how much does the spinner add? Work through two examples with different working hours to see when surplus value arises."
+  },
+  {
+    "id": "capital-06",
+    "author": "Karl Marx",
+    "work": "Capital, Volume I",
+    "section": "Chapter 6 · Constant and Variable Capital",
+    "tags": ["constant capital", "variable capital", "machinery", "raw materials", "depreciation", "transfer of value", "new value", "means of production"],
+    "summary": "A bakery buys flour, adds an oven and hires workers. How does each expense relate to the value of the bread? Distinguish the value that the means of production transfer from the new value that living labour creates."
+  },
+  {
+    "id": "capital-07",
+    "author": "Karl Marx",
+    "work": "Capital, Volume I",
+    "section": "Chapter 7 · The Rate of Surplus Value",
+    "tags": ["surplus value", "rate of surplus value", "exploitation", "necessary labour time", "surplus labour time", "variable capital", "rate of profit", "new value"],
+    "summary": "Can a shop’s sales revenue and wage bill alone tell you the degree of exploitation? Distinguish the total value of the product from the new value created, then compare surplus labour time with necessary labour time."
+  },
+  {
+    "id": "capital-08",
+    "author": "Karl Marx",
+    "work": "Capital, Volume I",
+    "section": "Chapter 8 · The Working Day",
+    "tags": ["working day", "working hours", "overtime", "eight-hour day", "night shifts", "Factory Acts", "class struggle", "absolute surplus value"],
+    "summary": "Who decides how long the working day lasts? Read about night shifts in British factories and laws limiting hours. See how employers’ drive to extend the working day clashes with workers’ demands for rest and protection of their health."
+  },
+  {
+    "id": "capital-09",
+    "author": "Karl Marx",
+    "work": "Capital, Volume I",
+    "section": "Chapter 9 · The Rate and Mass of Surplus Value",
+    "tags": ["rate of surplus value", "mass of surplus value", "variable capital", "number of workers", "working day", "degree of exploitation"],
+    "summary": "If two factories have the same rate of surplus value, do they produce the same total amount? Assume the daily value of labour-power is the same for each worker. Vary the number of workers and the hours they work, then compare the results."
+  },
+  {
+    "id": "capital-10",
+    "author": "Karl Marx",
+    "work": "Capital, Volume I",
+    "section": "Chapter 10 · The Concept of Relative Surplus Value",
+    "tags": ["relative surplus value", "extra surplus value", "labour productivity", "productive forces", "necessary labour time", "means of subsistence"],
+    "summary": "How can surplus labour increase if hours stay the same? Compare a productivity gain at one pioneering factory with widespread gains in the production of everyday necessities. Which changes shorten necessary labour time?"
+  },
+  {
+    "id": "capital-11",
+    "author": "Karl Marx",
+    "work": "Capital, Volume I",
+    "section": "Chapter 11 · Cooperation",
+    "tags": ["cooperation", "collective labour", "productive forces", "organisation of labour", "management", "direction of labour", "means of production"],
+    "summary": "Ten people can lift a load together that one person could never lift, even with ten times as much time. In a factory, who organises this collective effort and who controls what it produces?"
+  },
+  {
+    "id": "capital-12",
+    "author": "Karl Marx",
+    "work": "Capital, Volume I",
+    "section": "Chapter 12 · The Division of Labour and Manufacture",
+    "tags": ["division of labour", "manufacture", "artisans", "detail workers", "skills", "social division of labour", "specialisation"],
+    "summary": "Making a carriage brings several crafts together. Making a pin can split one craft into many small operations. How does each form of the division of labour affect workers’ skills and their ability to earn an independent living?"
+  },
+  {
+    "id": "capital-13",
+    "author": "Karl Marx",
+    "work": "Capital, Volume I",
+    "section": "Chapter 13 · Machinery and Large-Scale Industry",
+    "tags": ["machinery", "large-scale industry", "automation", "artificial intelligence", "AI", "technological progress", "unemployment", "labour intensity", "factories", "child labour"],
+    "summary": "If machines save effort, why might workers find themselves busier? Examine how factories set the pace of work, hours and staffing levels, then compare these arrangements with automation today."
+  },
+  {
+    "id": "capital-14",
+    "author": "Karl Marx",
+    "work": "Capital, Volume I",
+    "section": "Chapter 14 · Absolute and Relative Surplus Value",
+    "tags": ["absolute surplus value", "relative surplus value", "surplus labour", "necessary labour time", "working day", "labour productivity", "productive labour"],
+    "summary": "Both a longer working day and a shorter period of necessary labour can add an hour of surplus labour. How do they differ? Draw a timeline before and after each change, then see how both can happen at once."
+  },
+  {
+    "id": "capital-15",
+    "author": "Karl Marx",
+    "work": "Capital, Volume I",
+    "section": "Chapter 15 · Changes in the Magnitude of the Price of Labour-Power and of Surplus Value",
+    "tags": ["price of labour-power", "surplus value", "wages", "working day", "labour intensity", "labour productivity", "working hours"],
+    "summary": "What changes when workers put in an extra hour, work harder in the same time or work faster with new equipment? Vary one condition at a time and track how much new value workers create and how it is divided."
+  },
+  {
+    "id": "capital-16",
+    "author": "Karl Marx",
+    "work": "Capital, Volume I",
+    "section": "Chapter 16 · Different Formulae for the Rate of Surplus Value",
+    "tags": ["rate of surplus value", "formula", "necessary labour", "surplus labour", "new value", "variable capital", "unpaid labour"],
+    "summary": "If four hours of an eight-hour day are surplus labour, why is the rate of surplus value 100%? Divide surplus labour first by the whole working day and then by necessary labour. What does each denominator tell you?"
+  },
+  {
+    "id": "capital-17",
+    "author": "Karl Marx",
+    "work": "Capital, Volume I",
+    "section": "Chapter 17 · The Transformation of the Value or Price of Labour-Power into Wages",
+    "tags": ["wages", "wage form", "value of labour-power", "price of labour-power", "paid labour", "unpaid labour", "surplus labour", "wage arrears"],
+    "summary": "If a payslip shows pay for every hour worked, why does Marx speak of unpaid labour? Examine how the wage form conceals the division of the working day and how surplus labour differs from wages in arrears."
+  },
+  {
+    "id": "capital-18",
+    "author": "Karl Marx",
+    "work": "Capital, Volume I",
+    "section": "Chapter 18 · Time Wages",
+    "tags": ["time wages", "hourly pay", "daily pay", "monthly salary", "nominal wages", "real wages", "overtime", "working hours"],
+    "summary": "Your monthly pay goes up, but you now work an extra day each week. Has your hourly pay risen? Compare earnings with hours worked, then ask how many everyday necessities the same money will buy."
+  },
+  {
+    "id": "capital-19",
+    "author": "Karl Marx",
+    "work": "Capital, Volume I",
+    "section": "Chapter 19 · Piece Wages",
+    "tags": ["piece wages", "piecework", "time wages", "piece rates", "platform economy", "food delivery", "delivery riders", "order allocation", "labour intensity", "gig economy"],
+    "summary": "When riders earn a fee per delivery, who sets the pace of work? Read how piece rates and quality requirements affect labour intensity, then consider the waiting time and costs that riders face when taking orders through an app."
+  },
+  {
+    "id": "capital-20",
+    "author": "Karl Marx",
+    "work": "Capital, Volume I",
+    "section": "Chapter 20 · National Differences in Wages",
+    "tags": ["international wages", "wage gaps", "cross-country comparisons", "cost of living", "labour intensity", "labour productivity", "piece wages"],
+    "summary": "Is converting daily wages into one currency enough to compare workers’ circumstances in two countries? Adjust for hours worked, check local prices for necessities, then compare labour intensity and wage costs per unit of output."
+  },
+  {
+    "id": "capital-21",
+    "author": "Karl Marx",
+    "work": "Capital, Volume I",
+    "section": "Chapter 21 · Simple Reproduction",
+    "tags": ["simple reproduction", "reproduction of labour-power", "wage relation", "means of production", "consumption", "wages", "capital accumulation"],
+    "summary": "Suppose a factory keeps producing on the same scale. Workers live on their wages and the owner spends all the surplus value. When the next year begins, who still needs to sell their labour-power and who still controls the means of production?"
+  },
+  {
+    "id": "capital-22",
+    "author": "Karl Marx",
+    "work": "Capital, Volume I",
+    "section": "Chapter 22 · The Transformation of Surplus Value into Capital",
+    "tags": ["capital accumulation", "reinvestment", "expanded reproduction", "surplus value", "capitalists", "consumption"],
+    "summary": "A factory owner spends part of the earnings on personal consumption and the rest on equipment and hiring. How do these uses differ? Follow the spinning mill example to see where the funds for the next round of production come from."
+  },
+  {
+    "id": "capital-23",
+    "author": "Karl Marx",
+    "work": "Capital, Volume I",
+    "section": "Chapter 23 · The General Law of Capitalist Accumulation",
+    "tags": ["capital accumulation", "organic composition of capital", "relative surplus population", "industrial reserve army", "employment", "unemployment", "layoffs", "poverty"],
+    "summary": "As firms increase investment, do jobs grow at the same rate? Trace how spending on machinery and the demand for workers change to understand why Marx studies unemployment in the context of capital accumulation."
+  },
+  {
+    "id": "capital-24",
+    "author": "Karl Marx",
+    "work": "Capital, Volume I",
+    "section": "Chapter 24 · So-Called Primitive Accumulation",
+    "tags": ["primitive accumulation", "enclosures", "land", "peasants", "expropriation", "means of production", "wage labour", "colonisation"],
+    "summary": "Why did people who lived by farming go to work in factories? Trace how the enclosures in England separated workers from their means of production, then ask how this process unfolded elsewhere."
+  },
+  {
+    "id": "capital-25",
+    "author": "Karl Marx",
+    "work": "Capital, Volume I",
+    "section": "Chapter 25 · The Modern Theory of Colonisation",
+    "tags": ["colonies", "Wakefield", "land", "wage labour", "primitive accumulation", "capital", "relations of production"],
+    "summary": "Why might someone who brings machinery and money to a colony struggle to hire workers for the long term? Consider how access to land allows settlers to earn an independent living. What social conditions does capital require?"
+  },
+  {
+    "id": "gotha",
+    "author": "Karl Marx",
+    "work": "Critique of the Gotha Programme",
+    "section": "Part I of Marginal Notes on the Programme of the German Workers’ Party",
+    "tags": ["distribution", "fairness", "equality", "distribution according to labour", "distribution according to need", "communism", "public services", "total social product"],
+    "summary": "Can society divide everything it produces among individuals according to their labour? List what schools, healthcare and production reserves require. Then consider why applying the same rule to everyone can still yield unequal outcomes."
+  },
+  {
+    "id": "socialism",
+    "author": "Friedrich Engels",
+    "work": "Socialism: Utopian and Scientific",
+    "section": "Part III",
+    "tags": ["socialism", "utopian socialism", "scientific socialism", "socialisation of production", "private appropriation", "economic crises", "relations of production"],
+    "summary": "When thousands of people work together, who controls what they produce? Follow the shift from craft workshops to large factories to see how Engels connects crises with the contradiction between social production and private appropriation."
+  },
+  {
+    "id": "housing",
+    "author": "Friedrich Engels",
+    "work": "The Housing Question",
+    "section": "Preface to the second edition (1887) and main text",
+    "tags": ["housing", "housing question", "rent", "house prices", "renting", "home ownership", "cities", "industrialisation", "cottage industry"],
+    "summary": "Can buying a home resolve the hardships workers face? Use the example of German cottage industry to explore how home ownership, the cost of moving for work and wage bargaining affect one another."
+  },
+  {
+    "id": "preface",
+    "author": "Karl Marx",
+    "work": "A Contribution to the Critique of Political Economy",
+    "section": "Preface (1859)",
+    "tags": ["historical materialism", "materialist conception of history", "productive forces", "relations of production", "economic base", "superstructure", "social existence", "social consciousness"],
+    "summary": "How might new factory technology change the division of labour and patterns of ownership? Follow the course of Marx’s research and consider what historical evidence would reveal a conflict between productive forces and relations of production."
+  },
+  {
+    "id": "feuerbach",
+    "author": "Karl Marx",
+    "work": "Theses on Feuerbach",
+    "section": "Theses 2, 3, 6 and 11 of the 1845 manuscript",
+    "tags": ["practice", "praxis", "materialism", "philosophy", "social relations", "human essence", "knowledge", "circumstances", "education"],
+    "summary": "Working conditions shape people. How do people change those conditions in turn? Consider a change in shift scheduling and ask how we can test our explanations of social relations in practice."
+  }
+]

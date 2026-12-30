@@ -1,0 +1,103 @@
+{
+  "template": "8.2.4",
+  "engine": "46.1.1",
+  "months": [
+    "2016-11",
+    "2016-12"
+  ],
+  "birth": "1980-01-01",
+  "area": 36,
+  "maximum": 5000,
+  "scenarios": [
+    {
+      "rent": 400,
+      "annualHousingTax": 360,
+      "prior": {
+        "incomeTax": [0, 15, 15],
+        "contribution": [0, 4, 4],
+        "basicIncome": [60000, 0, 0],
+        "allowance": [10000, 10000, 0],
+        "disposable": [67000, 7081, 81]
+      },
+      "later": {
+        "incomeTax": [0, 15, 15],
+        "contribution": [0, 4, 4],
+        "basicIncome": [60000, 60000, 0],
+        "allowance": [0, 0, 0],
+        "disposable": [57000, 57081, 81]
+      }
+    },
+    {
+      "rent": 600,
+      "annualHousingTax": 360,
+      "prior": {
+        "incomeTax": [0, 15, 15],
+        "contribution": [0, 4, 4],
+        "basicIncome": [60000, 0, 0],
+        "allowance": [15000, 15000, 0],
+        "disposable": [72000, 12081, 81]
+      },
+      "later": {
+        "incomeTax": [0, 15, 15],
+        "contribution": [0, 4, 4],
+        "basicIncome": [60000, 60000, 0],
+        "allowance": [0, 0, 0],
+        "disposable": [57000, 57081, 81]
+      }
+    },
+    {
+      "rent": 1200,
+      "annualHousingTax": 360,
+      "prior": {
+        "incomeTax": [0, 15, 15],
+        "contribution": [0, 4, 4],
+        "basicIncome": [60000, 0, 0],
+        "allowance": [30000, 30000, 0],
+        "disposable": [87000, 27081, 81]
+      },
+      "later": {
+        "incomeTax": [0, 15, 15],
+        "contribution": [0, 4, 4],
+        "basicIncome": [60000, 60000, 0],
+        "allowance": [0, 0, 0],
+        "disposable": [57000, 57081, 81]
+      }
+    },
+    {
+      "rent": 2400,
+      "annualHousingTax": 360,
+      "prior": {
+        "incomeTax": [0, 15, 15],
+        "contribution": [0, 4, 4],
+        "basicIncome": [60000, 0, 0],
+        "allowance": [60000, 60000, 0],
+        "disposable": [117000, 57081, 81]
+      },
+      "later": {
+        "incomeTax": [0, 15, 15],
+        "contribution": [0, 4, 4],
+        "basicIncome": [60000, 60000, 0],
+        "allowance": [0, 0, 0],
+        "disposable": [57000, 57081, 81]
+      }
+    },
+    {
+      "rent": 2800,
+      "annualHousingTax": 360,
+      "prior": {
+        "incomeTax": [0, 15, 15],
+        "contribution": [0, 4, 4],
+        "basicIncome": [60000, 0, 0],
+        "allowance": [70000, 70000, 0],
+        "disposable": [127000, 67081, 81]
+      },
+      "later": {
+        "incomeTax": [0, 15, 15],
+        "contribution": [0, 4, 4],
+        "basicIncome": [60000, 60000, 0],
+        "allowance": [0, 0, 0],
+        "disposable": [57000, 57081, 81]
+      }
+    }
+  ]
+}

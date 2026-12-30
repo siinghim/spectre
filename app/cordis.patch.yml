@@ -1,0 +1,61 @@
+# Applies only to this instance. launch.mjs supplies the MARX_* values.
+- insert:
+    - id: preset-gongdu
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: gongdu
+        name: MARX
+        description: 时事分析、政治经济学问答与原著共读 · Political economy, current events and close reading
+        order: 0
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: !!js process.getBuiltinModule('node:fs').readFileSync(process.env.MARX_TUTOR, 'utf8')
+              complete: true
+              includeRuntimeContext: false
+          - id: tool-registry-native
+            name: '@deepseek-ai/dsh-tool-registry-native'
+            config:
+              allow: [mcp__marx__search, mcp__marx__passages, mcp__marx__search_passages, mcp__marx__archive_search, mcp__marx__archive_read, mcp__marx__source_search, mcp__marx__source_read, mcp__marx__economic_data, mcp__marx__input_output, mcp__marx__check_argument, mcp__marx__perspective_search, mcp__marx__argument_map, mcp__marx__policy_simulation, mcp__marx__mrio, mcp__marx__regression, mcp__marx__marx_rates, mcp__marx__reproduction, mcp__marx__distribution, mcp__marx__labour_values, mcp__marx__catalogue_search, web_search]
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              search: true
+              fetch: false
+              searchTimeoutMs: 60000
+              searchMaxQueries: 2
+              searchMaxResults: 5
+          - id: marx-library
+            name: '@deepseek-ai/dsh-mcp-client'
+            config:
+              serverName: marx
+              transport: stdio
+              command: !!js process.execPath
+              args:
+                - --use-system-ca
+                - --use-env-proxy
+                - !!js process.env.MARX_MCP
+              env:
+                HTTPS_PROXY: !!js process.env.MARX_HTTPS_PROXY || ''
+                NO_PROXY: !!js process.env.NO_PROXY || ''
+                MARX_CORPUS_DIR: !!js process.env.MARX_CORPUS_DIR || ''
+                DSH_HOME: !!js process.env.DSH_HOME || ''
+              startupTimeoutMs: 20000
+              toolCallTimeoutMs: 45000
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+- id: agent-preset-registry
+  config:
+    default: gongdu
+- id: web-deepseek-api
+  config:
+    sendOriginalQuestion: false

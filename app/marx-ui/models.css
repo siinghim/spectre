@@ -1,0 +1,21 @@
+.mx-models > .mx-links {margin-bottom:12px}
+.mx-models fieldset {margin:10px 0 15px;min-width:0;border:0;padding:0}
+.mx-models legend {padding:0;font-weight:600}
+.mx-model-fields {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:8px}
+.mx-models .mx-model-fields label {font-size:13px;color:var(--marx-muted);margin:4px 0}
+.mx-model-fields label input {min-width:0;color:var(--marx-ink);padding:7px 8px;appearance:textfield}
+.mx-model-fields input::-webkit-inner-spin-button,.mx-model-fields input::-webkit-outer-spin-button {appearance:none}
+.mx-model-stats {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.mx-model-stats div {padding:9px 12px;background:var(--marx-sheet);border:1px solid var(--marx-rule);border-radius:8px}
+.mx-model-stats dt {color:var(--marx-muted);font-size:13px}
+.mx-model-stats dd {margin:3px 0 0;font:600 21px/1.4 Georgia,serif;color:var(--marx-red);overflow-wrap:anywhere}
+.mx-models figure svg {max-width:300px;margin:auto}
+.mx-models .mx-lab-result p:last-child {margin-bottom:0}
+.mx-models button:disabled {cursor:default}
+@media (max-width:450px) {
+  .mx-model-fields {grid-template-columns:1fr}
+  .mx-models .mx-model-fields label {margin:0;display:grid;align-items:center;grid-template-columns:3fr 2fr;gap:8px}
+  .mx-models .mx-model-fields input {margin:0;font-size:14px}
+  .mx-model-stats div {padding:6px}
+  .mx-model-stats dd {font-size:18px}
+}

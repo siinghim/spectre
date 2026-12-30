@@ -1,0 +1,128 @@
+[
+  {
+    "id": "marx",
+    "zh": "马克思主义政治经济学",
+    "en": "Marxian political economy",
+    "lens": "从生产资料所有权和劳动过程入手，追踪谁控制生产、谁支配剩余。",
+    "lensEn": "Trace how ownership and control of work shape who directs production and who allocates the surplus.",
+    "question": "对照工时、实际工资和利润，生产率变化的收益流向了谁？",
+    "questionEn": "What do hours, real wages and profits reveal about who gained from changes in productivity?"
+  },
+  {
+    "id": "keynes",
+    "zh": "凯恩斯与后凯恩斯主义",
+    "en": "Keynesian and Post-Keynesian economics",
+    "lens": "追踪预期和融资条件如何影响投资，再看有效需求怎样传导到就业。",
+    "lensEn": "Trace how expectations and financing affect investment, then how effective demand shapes employment.",
+    "question": "订单、产能利用率和招聘先后怎样变化，能否区分需求不足与供给受限？",
+    "questionEn": "Can the timing of orders, capacity use and hiring distinguish weak demand from supply constraints?"
+  },
+  {
+    "id": "institutional",
+    "zh": "制度经济学",
+    "en": "Institutional economics",
+    "lens": "对照正式规则与实际执行，分析合同、惯例和集体谈判如何改变议价权。",
+    "lensEn": "Compare written rules with enforcement in practice. Examine how contracts, norms and collective bargaining shape bargaining power.",
+    "question": "条件相近的群体中，受新规则约束和未受约束者的结果有何差异？",
+    "questionEn": "How did outcomes differ between comparable groups covered by a rule and those outside it?"
+  },
+  {
+    "id": "neo",
+    "zh": "新古典经济学",
+    "en": "Neoclassical economics",
+    "lens": "考察预算约束、相对价格和替代选择，说明结论依赖哪些竞争条件。",
+    "lensEn": "Examine budgets, relative prices and substitution. State which assumptions about competition the explanation needs.",
+    "question": "价格变化后，替代选择较多的群体是否调整了更多购买量？",
+    "questionEn": "Did buyers with more alternatives change their purchases more sharply in response to a price change?"
+  },
+  {
+    "id": "classical",
+    "zh": "古典政治经济学",
+    "en": "Classical political economy",
+    "lens": "从分工和生产成本出发，分析劳动生产率怎样影响工资、利润与地租的分配。",
+    "lensEn": "Start with the division of labour and costs. Trace how productivity affects the division of income into wages, profits and rent.",
+    "question": "分工深化后，单位成本、实际工资和地租分别怎样变化？",
+    "questionEn": "As specialisation deepened, how did unit costs, real wages and rent change?"
+  },
+  {
+    "id": "structural",
+    "zh": "结构主义与依附理论",
+    "en": "Structuralism and dependency theory",
+    "lens": "区分产业结构制约与外部控制，追踪技术、融资和定价权如何影响地区发展。",
+    "lensEn": "Distinguish constraints in the production structure from external control. Trace how technology, finance and pricing power shape regional development.",
+    "question": "出口增长时，本地增加值占比、关键投入的进口依赖和利润汇出怎样变化？",
+    "questionEn": "As exports grew, how did the domestic value-added share, reliance on imported inputs and profit outflows change?"
+  },
+  {
+    "id": "feminist",
+    "zh": "女性主义经济学",
+    "en": "Feminist economics",
+    "lens": "把无酬照护纳入分析，追踪成本在家庭、企业与公共服务之间如何转移。",
+    "lensEn": "Include unpaid care and trace how costs shift among households, firms and public services.",
+    "question": "按性别和收入分组后，谁的照护时间增加，谁减少了有偿工作？",
+    "questionEn": "Across gender and income groups, whose care hours rose and who cut back on paid work?"
+  },
+  {
+    "id": "ecological",
+    "zh": "生态经济学",
+    "en": "Ecological economics",
+    "lens": "沿供应链核算资源消耗与排放，考察生态约束和环境负担的地区分布。",
+    "lensEn": "Trace resource use and emissions along supply chains. Examine ecological limits and where environmental burdens fall.",
+    "question": "本地排放下降时，扣除出口、计入进口的隐含排放后，消费碳足迹是否也下降？",
+    "questionEn": "If local emissions fell, did the consumption footprint also fall after accounting for emissions embodied in trade?"
+  },
+  {
+    "id": "austrian",
+    "zh": "奥地利学派",
+    "en": "Austrian economics",
+    "lens": "沿哈耶克的知识问题，分析价格和经营试错怎样传递各地分散的信息。",
+    "lensEn": "Follow Hayek’s knowledge problem. Examine how prices and entrepreneurial experiments convey dispersed local information.",
+    "question": "短缺出现后，价格、库存和替代采购的变化顺序支持哪种协调机制？",
+    "questionEn": "After a shortage, which coordination mechanism fits the sequence of price, inventory and sourcing changes?"
+  },
+  {
+    "id": "planning",
+    "zh": "社会主义计算与经济计划",
+    "en": "Socialist calculation and planning",
+    "lens": "结合投入产出关系与产能约束，考察谁设定社会目标、谁能根据反馈改计划。",
+    "lensEn": "Use input requirements and capacity limits to examine who sets social priorities and who can revise a plan in response to feedback.",
+    "question": "计划与实际交付相差多少，瓶颈出在物资、信息传递还是决策权限？",
+    "questionEn": "How far did deliveries fall short of targets, if at all? Did materials, information delays or decision rights constrain delivery?"
+  },
+  {
+    "id": "behaviour",
+    "zh": "行为经济学",
+    "en": "Behavioural economics",
+    "lens": "检验注意力、默认选项和损失感受如何影响决策，同时核对收入与信息约束。",
+    "lensEn": "Examine how attention, defaults and sensitivity to losses affect choices. Check income and information constraints.",
+    "question": "在价格与资格相同的条件下，默认选项改变后参与率是否改变？",
+    "questionEn": "With the same prices and eligibility, did changing the default alter participation?"
+  },
+  {
+    "id": "evolution",
+    "zh": "演化经济学",
+    "en": "Evolutionary economics",
+    "lens": "追踪企业积累的技能和组织惯例如何影响创新扩散与产业更替。",
+    "lensEn": "Trace how accumulated skills and organisational routines shape the spread of innovation and shifts across industries.",
+    "question": "面对同一项技术，已有相关经验的企业是否更早采用，效果维持了多久？",
+    "questionEn": "Did firms with relevant experience adopt the same technology earlier, and how long did any advantage last?"
+  },
+  {
+    "id": "complex",
+    "zh": "复杂性经济学",
+    "en": "Complexity economics",
+    "lens": "沿交易网络追踪局部冲击，考察反馈、替代路径和关键节点如何放大或缓冲冲击。",
+    "lensEn": "Follow a local shock through trading networks. Look for feedback, alternative routes and pivotal nodes that amplify or dampen it.",
+    "question": "与受冲击节点联系更紧、替代渠道更少的企业是否更早或更久停产？",
+    "questionEn": "Did firms with closer ties to the affected node and fewer substitutes stop production sooner or for longer?"
+  },
+  {
+    "id": "sraffa",
+    "zh": "斯拉法与古典剩余方法",
+    "en": "Sraffian economics and the surplus approach",
+    "lens": "给定投入技术和计价标准，考察工资与利润的分配变化怎样影响相对生产价格。",
+    "lensEn": "Hold input techniques and the numeraire fixed. Trace how the wage–profit split affects relative prices of production.",
+    "question": "保持投入系数不变，改变实际工资假设，哪些部门的相对生产价格最敏感？",
+    "questionEn": "With fixed input coefficients, which sectors’ relative prices of production are most sensitive to the assumed real wage?"
+  }
+]
