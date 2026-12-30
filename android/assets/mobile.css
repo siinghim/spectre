@@ -1,0 +1,41 @@
+/* The same paper, typography and book mark as the desktop reader. */
+[hidden]{display:none!important}
+body{overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+header{flex-wrap:wrap;gap:8px;padding:14px 0 5px}
+nav{order:1;width:100%;justify-content:space-between;gap:5px;flex-wrap:wrap}
+nav button{min-height:44px}
+.scale{display:flex;margin-left:auto;gap:3px}
+.scale button{min-height:42px;min-width:38px;font:600 16px Georgia,serif}
+.language{margin-left:0}
+.language button{min-height:36px}
+button:disabled{opacity:.52}
+#chat,#resources,#notes,#catalogue{padding:22px 0}
+.tools,.mode{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tools button,.pill{min-height:42px}
+#model,#progress{flex:1;min-width:8em}
+#seats label{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
+#seats small{display:block;margin-left:29px;color:var(--muted);line-height:1.5}
+#seats input{width:18px;height:18px;vertical-align:middle;accent-color:var(--red);margin:0 10px 0 0}
+#log{margin:14px 0}
+#log>div{border-top:1px solid var(--line);padding:12px 0}
+#log b{color:var(--red);font-size:14px}
+#log p,pre{white-space:pre-wrap}
+#log p{margin-top:6px}
+textarea{font-size:16px}
+#sites details{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+#sites summary{font:700 17px/1.55 var(--book)}
+#sites a{display:block;padding:10px 0;font-size:15px}
+#sites small{display:block;margin:3px 0;color:var(--muted);font-size:14px;font-weight:400}
+pre{font:13px/1.5 monospace}
+@media(max-width:490px){
+  .reading,.label{flex-wrap:wrap;gap:8px}
+  .metrics>div{min-width:0}
+  .title{font-size:22px}
+  .language button{padding:4px 7px}
+  #note{height:42vh}
+}
+@media(max-width:370px){
+  .scale button{min-width:31px}
+  .title{font-size:19px}
+  .language button{font-size:13px;padding:4px 5px}
+}

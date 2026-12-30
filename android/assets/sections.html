@@ -1,0 +1,57 @@
+<section id="chat" hidden>
+  <div class="mode">
+    <button class="pill" id="talk" aria-pressed="true" data-en="Conversation">共读对话</button>
+    <button class="pill" id="debate" aria-pressed="false" data-en="Roundtable">学派圆桌</button>
+  </div>
+  <div class="row tools">
+    <span id="model" class="small"></span>
+    <button id="configure" class="navbtn" data-en="Set up model">配置模型</button>
+    <button id="forget" hidden data-en="Clear key">清除密钥</button>
+  </div>
+  <div id="seating" hidden>
+    <details>
+      <summary id="seatLabel"></summary>
+      <div id="seats"></div>
+    </details>
+    <div class="mode">
+      <button class="pill" id="one" aria-pressed="true" data-en="One round">一轮初评</button>
+      <button class="pill" id="two" aria-pressed="false" data-en="Two rounds">两轮交锋</button>
+    </div>
+  </div>
+  <p id="notice" class="hint"></p>
+  <div class="row tools" id="logTools" hidden>
+    <button class="navbtn" id="saveChat" data-en="Save to notes">存入笔记</button>
+    <button class="navbtn" id="clearChat" data-en="Clear">清空记录</button>
+    <button class="navbtn" id="toEnd" data-en="Latest ↓">到末尾 ↓</button>
+  </div>
+  <div id="log" aria-live="polite"></div>
+  <textarea id="draft" maxlength="4000" rows="4" aria-label="问题或议题" data-label-en="Question or topic" placeholder="例如，平台补贴的成本由谁承担？" data-placeholder-en="Who bears the cost of platform subsidies?"></textarea>
+  <div class="row tools">
+    <span id="progress" role="status" class="small"></span>
+    <button id="send" class="primary"></button>
+    <button id="stop" class="navbtn" hidden data-en="Stop">停止</button>
+  </div>
+  <p class="hint" data-en="Replies can be wrong. No web search or desktop tools. Save important conversations to notes before leaving.">回答可能有误。手机端无法联网检索或调用桌面工具。对话临时保留，离开前可存入笔记。</p>
+</section>
+
+<section id="resources" hidden>
+  <div class="stamp" data-en="Reading and data">原著与数据</div>
+  <h1 data-en="Resource directory">资源导航</h1>
+  <p class="hint" data-en="Search the directory offline. Links open in your browser and need internet access.">目录可离线检索，外部链接在浏览器中打开，需联网。</p>
+  <input type="search" id="siteQuery" maxlength="128" class="query" placeholder="搜索资源、主题或数据库" aria-label="搜索资源" data-label-en="Search sites" data-placeholder-en="Search sites, topics or databases">
+  <div id="siteCount" class="small" role="status"></div>
+  <div id="sites"></div>
+</section>
+
+<section id="notes" hidden>
+  <div class="stamp" data-en="On this phone">保存在这台手机</div>
+  <h1 data-en="Reading notes">共读笔记</h1>
+  <p class="hint" data-en="Notes save locally and never go to the model. Export a copy before uninstalling. UTF-8 text imports are appended.">笔记在本机自动保存，不随对话发送。卸载前请导出备份。导入 UTF-8 文本时追加至末尾。</p>
+  <textarea id="note" rows="12" maxlength="100000" aria-label="笔记正文" data-label-en="Notes"></textarea>
+  <div id="noteStatus" role="status" class="hint"></div>
+  <div class="row tools">
+    <button id="import" class="navbtn" data-en="Import .txt">导入 .txt</button>
+    <button id="export" class="primary" data-en="Export .txt">导出 .txt</button>
+  </div>
+  <details><summary id="about"></summary><pre id="license"></pre></details>
+</section>
