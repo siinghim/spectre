@@ -1,0 +1,54 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+app=$(realpath "$(dirname "$(readlink -f "$0")")/../lib/gongdu-marx")
+offline() { exec xdg-open "$app/共读练习.html" 9>&-; }
+case ${1:-} in
+    --offline) offline ;;
+    --help|-h)
+        echo 'marx [--no-open] [--classic] | --offline | --install-runtime | --corpus status|find|import ...'
+        exit 0 ;;
+esac
+if (( EUID == 0 )); then
+    echo "请用普通用户运行。Run MARX as your desktop user, without sudo." >&2
+    exit 1
+fi
+
+base=${XDG_DATA_HOME:-}
+[[ $base = /* ]] || base="$HOME/.local/share"
+data="$base/marx"
+export MARX_PROFILE_DIR="$data/.local-data"
+export MARX_CORPUS_DIR="${MARX_CORPUS_DIR:-$data/.corpus}"
+mkdir -p "$MARX_PROFILE_DIR"
+exec 9>"$data/marx.lock"
+if ! flock -n 9; then
+    echo "MARX 已在运行，请先退出。MARX is already running. Stop it before restarting." >&2
+    exit 1
+fi
+
+export MARX_RUNTIME_DIR="$app/runtime"
+if [[ -f "$app/setup-runtime.sh" ]]; then
+    # A changed installer or dependency lock gets a new, independent runtime.
+    key=$(cat "$app/setup-runtime.sh" "$app/pnpm-lock.yaml" | sha256sum)
+    MARX_RUNTIME_DIR="$data/runtime-${key:0:16}"
+    if [[ ! -x "$MARX_RUNTIME_DIR/node" || ! -f "$MARX_RUNTIME_DIR/node_modules/@deepseek-ai/dsh/lib/bin.js" ]]; then
+        if [[ ${1:-} != --install-runtime ]]; then
+            if [[ ! -t 0 ]]; then
+                echo '请先在终端安装运行时。Run marx --install-runtime in a terminal first.' >&2
+                exit 1
+            fi
+            echo '首次使用需从 nodejs.org 和 npm 下载 Node、pnpm 与 DeepSeek Harness。'
+            echo 'Download Node, pnpm and DeepSeek Harness from nodejs.org and npm?'
+            read -r -p '输入 y 安装，回车打开离线练习 / y to install, Enter for offline practice [y/N] ' answer || exit 1
+            [[ $answer == [Yy] ]] || offline
+        fi
+        bash "$app/setup-runtime.sh" "$app" "$MARX_RUNTIME_DIR"
+    fi
+fi
+export PATH="$MARX_RUNTIME_DIR:$PATH"
+case ${1:-} in
+    --install-runtime) echo "运行时就绪。Runtime ready."; exit 0 ;;
+    --corpus) shift; exec "$MARX_RUNTIME_DIR/node" "$app/app/corpus.mjs" "$@" ;;
+esac
+echo '保持此终端开启，按 Ctrl+C 停止服务。Keep this terminal open. Press Ctrl+C to stop MARX.'
+exec "$MARX_RUNTIME_DIR/node" "$app/launch.mjs" "$@"

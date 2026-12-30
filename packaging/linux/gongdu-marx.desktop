@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=MARX
+Comment=Explore political economy and read the classics
+Comment[zh_CN]=分析时事、研读政治经济学原著
+Exec=marx
+Icon=gongdu-marx
+Terminal=true
+Categories=Education;Literature;
+Actions=Offline;
+
+[Desktop Action Offline]
+Name=Offline reading practice
+Name[zh_CN]=离线共读练习
+Exec=marx --offline
