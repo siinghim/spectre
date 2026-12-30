@@ -8,7 +8,7 @@ $runtime = Join-Path $root '.runtime/runtime-node24.24.0-dsh0.4.0-rc.1.zip'
 $runtimeHash = '0FD9A1190B9649F13861F5855EE9511F72ABAC1889B52CF55C622A08256B6F08'
 
 $shared = @(
-    'README.md', 'package.json', 'launch.mjs', '开始共读.cmd', '共读练习.html',
+    'README.md', 'LICENSE', 'package.json', 'launch.mjs', '开始共读.cmd', '共读练习.html',
     'MARX.exe', 'WebView2Loader.dll', 'Microsoft.Web.WebView2.Core.dll', 'Microsoft.Web.WebView2.WinForms.dll',
     'docs/licenses/WebView2-LICENSE.txt', 'docs/licenses/WebView2-NOTICE.txt',
     'docs/使用指南.md', 'docs/语料管理.md', 'docs/MARX-政治经济学导航.html',

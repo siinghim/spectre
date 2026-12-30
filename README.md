@@ -4,6 +4,8 @@ MARX 是一款政治经济学智能体。你可以直接提问，分析时事和
 
 本仓库的 `master` 分支维护基于 DeepSeek Harness 的 MARX。原有 Spectre 版本及其历史保留在 [legacy 分支](https://github.com/siinghim/spectre/tree/legacy)。
 
+[MIT + NO CLAUDE 许可](LICENSE) · [数据库与文献致谢](#数据库与文献致谢)
+
 ## 从 GitHub 源码启动
 
 安装带有 npm 的 Node.js（24.x 从 24.22.3 起，或 26.13.1 及以上），在仓库根目录运行以下命令。
@@ -46,3 +48,27 @@ Windows 便携版内含 Node 与 Harness，完整解压到可写目录后启动�
 ## 个人资料
 
 会话、凭据和项目记忆保存在 .local-data。外置文献库通过 corpus.local.json 连接。两者均不随发行包分发。升级前先退出程序，保留原目录备份。在新目录中使用时只迁移自己的当前资料与配置。
+
+## 数据库与文献致谢
+
+特别感谢[中文马克思主义文库](https://www.marxists.org/chinese/)和 [Marxists Internet Archive](https://www.marxists.org/) 的译者、校对者、数字化志愿者与维护团队。你们长期整理原著、标注版本、维护目录，让读者能够从 MARX 的一段解释回到原文，对照不同译本，查验引文的上下文。
+
+也感谢以下开放数据库、公共文献库与研究团队。它们让我们能够把政治经济学问题放回具体的历史、劳动与分配数据中考察。
+
+| 资源 | 在 MARX 中的用途 |
+| --- | --- |
+| [Open Library](https://openlibrary.org/) 与 [Project Gutenberg](https://www.gutenberg.org/) | 查找书名、作者、版本和电子书原页。 |
+| [Crossref](https://www.crossref.org/) 与 [arXiv](https://arxiv.org/) | 核对论文题录、DOI 和预印本记录。 |
+| [世界银行世界发展指标（WDI）](https://datatopics.worldbank.org/world-development-indicators/) 与 [国际劳工组织 ILOSTAT](https://ilostat.ilo.org/) | 比较就业、产业结构、收入分配与劳动收入占 GDP 的比重。 |
+| [Penn World Table](https://www.rug.nl/ggdc/productivity/pwt/)、[World Inequality Database](https://wid.world/) 与 [Our World in Data](https://ourworldindata.org/) | 通过 Our World in Data 整理的序列，比较每小时劳动产出和最高收入 1% 人群的税前收入份额。 |
+| Marquetti、Morrone 与 Miebach（2021）的 [Extended Penn World Tables 7.0](https://people.umass.edu/dbasu/Data/Documentation%20EPWT%207.0.pdf) | 研究劳动份额、利润率、资本折旧和产出资本比。 |
+
+感谢 [Exploring Economics](https://www.exploring-economics.org/)、[CORE Econ](https://www.core-econ.org/)、[Econlib](https://www.econlib.org/) 和[斯坦福哲学百科](https://plato.stanford.edu/) 等项目提供多种学派的阅读材料。更多出处见[文献目录](app/catalog/international.json)与[网站导航](app/catalog/resource-sites.json)。部分网站只提供站外阅读入口。
+
+引用数据时，请注明原始编制者、数据集、指标口径、版本与访问日期。引用译文时，请保留译者和版本信息。
+
+## 许可
+
+MARX 自有代码采用 [MIT + NO CLAUDE License（MITNC-1.0）](LICENSE)。该版本明确将 Anthropic 及协议所定义的关联方等排除在授权范围之外。它属于源码可用许可，有别于标准 MIT 许可。完整授权范围和再分发条件见 [LICENSE](LICENSE)，模板来自 [The Shop 发布的 MITNC-1.0](https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE)。
+
+第三方代码、依赖、原著、译文和数据集各自适用其原有许可或使用条款。随项目分发的第三方声明见 [app/vendor](app/vendor/) 和 [docs/licenses](docs/licenses/)。
